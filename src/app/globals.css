@@ -2519,3 +2519,27 @@ main section.pricing-section::before {
   z-index: -1;
 }
 
+
+@media (min-width: 769px) and (hover: hover) {
+  .nav-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+  }
+}
+
+
+@media (min-width: 769px) and (hover: hover) {
+  .nav-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: 0;
+    right: 0;
+    height: 24px;
+  }
+}
+

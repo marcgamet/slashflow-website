@@ -121,7 +121,17 @@ export default function Navigation() {
           {mobileOpen ? "✕" : "☰"}
         </button>
 
-        <div className="nav-item">
+        <div
+          className="nav-item"
+          onMouseEnter={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu("industry");
+          }}
+          onMouseLeave={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu(null);
+          }}
+        >
           <button
             className="nav-button industry-button"
             onClick={() => toggle("industry")}
@@ -150,7 +160,17 @@ export default function Navigation() {
 
         <div className="nav-spacer" />
 
-        <div className="nav-item">
+        <div
+          className="nav-item"
+          onMouseEnter={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu("agents");
+          }}
+          onMouseLeave={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu(null);
+          }}
+        >
           <button
             className="nav-button"
             onClick={() => toggle("agents")}
@@ -187,7 +207,17 @@ export default function Navigation() {
           )}
         </div>
 
-        <div className="nav-item">
+        <div
+          className="nav-item"
+          onMouseEnter={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu("explore");
+          }}
+          onMouseLeave={() => {
+            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+              setMenu(null);
+          }}
+        >
           <button
             className="nav-button"
             onClick={() => toggle("explore")}
