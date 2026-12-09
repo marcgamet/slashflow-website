@@ -61,7 +61,7 @@ export default function Footer() {
             >
               About Slash
             </a>
-            <span>Pricing</span>
+            <Link href="/supply-chain/pricing">Pricing</Link>
             <span>Book a demo</span>
           </div>
 

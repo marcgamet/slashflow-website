@@ -45,6 +45,7 @@ export default function Navigation() {
     useState<string | null>(null);
 
   const nav = useRef<HTMLElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   /* Scroll-aware navigation */
   useEffect(() => {
@@ -79,7 +80,7 @@ export default function Navigation() {
     }
 
     function escape(e: KeyboardEvent) {
-      if (e.key === "Escape") setMenu(null);
+      if (e.key === "Escape") { setMenu(null); setMobileOpen(false); }
     }
 
     document.addEventListener("click", close);
@@ -96,7 +97,7 @@ export default function Navigation() {
   }
 
   return (
-    <nav className="navigation" ref={nav}>
+    <nav className={`navigation ${mobileOpen ? "mobile-open" : ""}`} ref={nav}>
       <div className="nav-inner">
         <Link href="/" className="brand-logo">
           <Image
@@ -107,6 +108,18 @@ export default function Navigation() {
             className="brand-image"
           />
         </Link>
+
+        <button
+          className="mobile-menu-toggle"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setMenu(null);
+          }}
+        >
+          {mobileOpen ? "✕" : "☰"}
+        </button>
 
         <div className="nav-item">
           <button
@@ -152,22 +165,20 @@ export default function Navigation() {
                 {industry.toUpperCase()}
               </div>
 
-              {agents[industry].map((agent, i) => (
+              {agents[industry].map((agent) => (
                 agent === "Inventory Stockout Agent" ? (
                   <Link
                     className="nav-entry"
                     key={agent}
                     href="/supply-chain/agents/stockout-manager"
-                    onClick={() => setMenu(null)}
+                    onClick={() => { setMenu(null); setMobileOpen(false); }}
                   >
-                    <span className="nav-icon">◉</span>
+                    <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
                     {agent}
                   </Link>
                 ) : (
                   <div className="nav-entry" key={agent}>
-                    <span className="nav-icon">
-                      {["◉","⌁","↻","▤","◎","⇄","◇"][i]}
-                    </span>
+                    <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
                     {agent}
                   </div>
                 )
@@ -216,7 +227,7 @@ export default function Navigation() {
         <Link
           className="nav-button"
           href="/supply-chain/pricing"
-          onClick={() => setMenu(null)}
+          onClick={() => { setMenu(null); setMobileOpen(false); }}
         >
           Pricing
         </Link>
