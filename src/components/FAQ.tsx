@@ -1,4 +1,4 @@
-import CTA from "./CTA";
+
 
 const questions = [
   [
@@ -41,7 +41,7 @@ const questions = [
 
 export default function FAQ() {
   return (
-    <section className="section surface">
+    <section className="section surface faq-section">
       <div className="container">
         <div className="center">
           <div className="eyebrow">F.A.Q.</div>
@@ -55,12 +55,6 @@ export default function FAQ() {
               <p>{answer}</p>
             </details>
           ))}
-        </div>
-
-        <div className="center">
-          <h3>Still have questions?</h3>
-          <p>Our team is here to help you get started.</p>
-          <CTA />
         </div>
       </div>
     </section>

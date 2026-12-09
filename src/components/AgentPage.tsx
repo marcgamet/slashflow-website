@@ -1,3 +1,4 @@
+import FeatureAccordion from "./FeatureAccordion";
 import CTA from "./CTA";
 import FAQ from "./FAQ";
 import FinalCTA from "./FinalCTA";
@@ -123,11 +124,10 @@ export default function AgentPage({
 
       <section className="section">
         <div className="container">
-          <div className="section-intro center">
+          <div className="capabilities-intro">
             <div className="eyebrow">CAPABILITIES</div>
             <h2>{agent.featureTitle}</h2>
             <p>{agent.featureDescription}</p>
-            <CTA demo={false} />
           </div>
 
           <div className="three-columns features">
@@ -142,13 +142,13 @@ export default function AgentPage({
                 </div>
 
                 {group.items.map(([title, description]) => (
-                  <details key={title}>
-                    <summary>{title}</summary>
-                    <p>{description}</p>
-                  </details>
+                  <FeatureAccordion key={title} title={title} description={description} />
                 ))}
               </div>
             ))}
+          </div>
+          <div className="capabilities-cta">
+            <CTA demo={false} />
           </div>
         </div>
       </section>
