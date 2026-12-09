@@ -59,10 +59,10 @@ export default function AgentPage({
 
           <div>
             <div className="eyebrow">
-              SKILLED AGENTS / {agent.industry.toUpperCase()}
+              {agent.name}
             </div>
 
-            <h1>Meet your {agent.name}.</h1>
+            <h1>Meet your {agent.name.startsWith("Inventory ") ? <>Inventory<br />{agent.name.slice(10)}</> : agent.name}.</h1>
             <h2 className="accent hero-subtitle">
               {agent.headline}
             </h2>
@@ -95,22 +95,25 @@ export default function AgentPage({
               <div className="card conversation"
                 key={item.title}>
                 <div className="eyebrow">
-                  {String(index + 1).padStart(2, "0")}
-                  {" · "}{item.mode}
+                  Scenario {index + 1}
                 </div>
 
                 <h3>{item.title}</h3>
 
                 <div className="chat-bubble">
-                  <div className="small">You</div>
+                  
                   {item.question}
                 </div>
 
-                <div className="agent-answer">
-                  <div className="small accent">
-                    ◉ {agent.name}
+                <div className="agent-response">
+                  <img
+                    className="chat-avatar"
+                    src="/stockout-agent.png"
+                    alt=""
+                  />
+                  <div className="agent-answer">
+                    {item.answer}
                   </div>
-                  {item.answer}
                 </div>
               </div>
             ))}

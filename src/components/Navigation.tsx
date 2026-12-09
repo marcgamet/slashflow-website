@@ -46,6 +46,31 @@ export default function Navigation() {
 
   const nav = useRef<HTMLElement>(null);
 
+  /* Scroll-aware navigation */
+  useEffect(() => {
+    let lastY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      const nav = document.querySelector(".navigation");
+
+      if (currentY < 60 || currentY < lastY - 5) {
+        nav?.classList.remove("nav-hidden");
+        lastY = currentY;
+      } else if (currentY > lastY + 5) {
+        nav?.classList.add("nav-hidden");
+        lastY = currentY;
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () =>
+      window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   useEffect(() => {
     function close(e: MouseEvent) {
       if (!nav.current?.contains(e.target as Node)) {
