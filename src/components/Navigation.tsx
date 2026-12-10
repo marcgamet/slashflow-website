@@ -273,7 +273,7 @@ export default function Navigation() {
               </div>
 
               {agents[industry].map((agent) => (
-                agent === "Inventory Agent" ? (
+                industry === "Supply Chain" ? (
                   <Link
                     className="nav-entry"
                     key={agent}
