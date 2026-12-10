@@ -160,6 +160,18 @@ export default function Navigation() {
 
         <div className="nav-spacer" />
 
+        <Link
+          className="nav-button"
+          href="/supply-chain"
+          onClick={() => {
+            setMenu(null);
+            setMobileOpen(false);
+          }}
+        >
+          Home
+        </Link>
+
+
         <div
           className="nav-item"
           onMouseEnter={() => {
@@ -206,6 +218,14 @@ export default function Navigation() {
             </div>
           )}
         </div>
+
+        <Link
+          className="nav-button"
+          href="/supply-chain/integrations"
+          onClick={() => { setMenu(null); setMobileOpen(false); }}
+        >
+          Integrations
+        </Link>
 
         <div
           className="nav-item"
@@ -261,6 +281,17 @@ export default function Navigation() {
         >
           Pricing
         </Link>
+      
+        <button
+          className="nav-button nav-demo-cta"
+          onClick={() => {
+            setMenu(null);
+            setMobileOpen(false);
+            alert("Demo booking coming soon.");
+          }}
+        >
+          Book a demo
+        </button>
       </div>
     </nav>
   );

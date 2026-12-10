@@ -32,7 +32,7 @@ export default function CTA({
           className="secondary"
           onClick={() => alert("Demo booking coming soon.")}
         >
-          Contact Us
+          Book a demo
         </button>
       )}
     </div>

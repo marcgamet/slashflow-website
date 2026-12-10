@@ -2543,3 +2543,247 @@ main section.pricing-section::before {
   }
 }
 
+
+/* Integrations page */
+
+main:has(.integrations-section) {
+  background: #15151f;
+  overflow: clip;
+}
+
+main section.integrations-section {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.integrations-section::before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  left: 0;
+  width: 100%;
+  height: 800px;
+  background: radial-gradient(
+    ellipse 55% 50% at center,
+    rgba(101,89,195,.35),
+    rgba(101,89,195,.15) 35%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.integrations-intro {
+  max-width: 700px;
+  margin: 0 auto 48px;
+}
+
+.integrations-intro h1 {
+  font-size: clamp(32px, 3.5vw, 42px);
+  color: white;
+  margin: 16px 0;
+}
+
+.integrations-intro p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #e0e6ea;
+}
+
+.integration-search {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 28px;
+  padding: 14px 20px;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  background: #ffffff08;
+  color: white;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.integration-search:focus {
+  outline: 1px solid #a397ef;
+}
+
+.integration-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.integration-filters button {
+  background: #ffffff06;
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  color: #e0e6ea;
+  padding: 7px 15px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.integration-filters button.active,
+.integration-filters button:hover {
+  background: #6559c333;
+  border-color: #a397ef;
+}
+
+.integration-count {
+  color: #bfc9ce;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.integration-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.integration-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 16px;
+  min-height: 100px;
+  box-sizing: border-box;
+  background: #1c1c2b;
+  border: 1px solid #ffffff18;
+  border-radius: 12px;
+  transition: border-color .2s, background .2s;
+}
+
+.integration-card:hover {
+  border-color: #a397ef80;
+  background: #262438;
+}
+
+.integration-logo {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #6559c3;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.integration-card h3 {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.integration-card p {
+  color: #bfc9ce;
+  font-size: 11px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.integration-note {
+  font-size: 12px;
+  color: #bfc9ce;
+  margin-top: 24px;
+}
+
+@media (max-width: 1000px) {
+  .integration-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .integration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .integration-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .integrations-intro {
+    margin-bottom: 32px;
+  }
+}
+
+
+.integration-logo {
+  width: 52px;
+  height: 52px;
+  padding: 10px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.integration-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.integration-logo-fallback {
+  font-size: 8px;
+  line-height: 1.1;
+  text-align: center;
+  color: #333;
+  overflow-wrap: anywhere;
+}
+
+.integration-card {
+  min-height: 100px;
+}
+
+
+.navigation .nav-demo-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid #a397ef;
+  border-radius: 24px;
+  background: transparent;
+  color: white;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.navigation .nav-demo-cta:hover {
+  background: #6559c333;
+}
+
+@media (max-width: 768px) {
+  .navigation:not(.mobile-open) .nav-demo-cta {
+    display: none;
+  }
+
+  .navigation.mobile-open .nav-demo-cta {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+  }
+}
+
