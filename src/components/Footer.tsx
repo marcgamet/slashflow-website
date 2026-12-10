@@ -30,16 +30,15 @@ export default function Footer() {
 
           <div className="footer-column">
             <h4>Supply Chain AI Agents</h4>
-            <Link href="/supply-chain/agents/stockout-manager">
-              Inventory Stockout Agent
-            </Link>
-            <span>Inventory Forecasting Agent</span>
-            <span>Replenishment Agent</span>
-            <span>Purchase Order Agent</span>
-            <span>Supplier Coordination Agent</span>
-            <span>Stock Transfer Agent</span>
-            <span>Inventory Discrepancy Agent</span>
-          </div>
+<span>Procurement Agent</span>
+<Link href="/supply-chain/agents/stockout-manager">Inventory Agent</Link>
+<span>Inbound Logistics Agent</span>
+<span>Outbound Logistic Agent</span>
+<span>Master Data Agent</span>
+<span>Customer Agent</span>
+<span>Returns Agent</span>
+<span>Planning Agent</span>
+</div>
 
           <div className="footer-column">
             <h4>AI Solutions & Services</h4>

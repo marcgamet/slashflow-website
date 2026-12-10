@@ -6,13 +6,14 @@ import Image from "next/image";
 
 const agents = {
   "Supply Chain": [
-    "Inventory Stockout Agent",
-    "Inventory Forecasting Agent",
-    "Replenishment Agent",
-    "Purchase Order Agent",
-    "Supplier Coordination Agent",
-    "Stock Transfer Agent",
-    "Inventory Discrepancy Agent",
+    "Procurement Agent",
+    "Inventory Agent",
+    "Inbound Logistics Agent",
+    "Outbound Logistic Agent",
+    "Master Data Agent",
+    "Customer Agent",
+    "Returns Agent",
+    "Planning Agent",
   ],
   Hospitality: [
     "Guest Experience",
@@ -25,6 +26,35 @@ const agents = {
     "Billing & Insurance",
   ],
 };
+
+
+const agentNames: Record<string, [string, string]> = {
+  "Procurement Agent": ["Parker", "Procurement"],
+  "Inventory Agent": ["Iris", "Inventory"],
+  "Inbound Logistics Agent": ["Ian", "Inbound Logistics"],
+  "Outbound Logistic Agent": ["Owen", "Outbound Logistics"],
+  "Master Data Agent": ["Maya", "Master Data"],
+  "Customer Agent": ["Chloe", "Customer"],
+  "Returns Agent": ["Rose", "Returns"],
+  "Planning Agent": ["Paul", "Planning"],
+};
+
+function AgentLabel({ agent }: { agent: string }) {
+  const details = agentNames[agent];
+
+  if (!details) return <span>{agent}</span>;
+
+  return (
+    <div className="nav-agent-label">
+      <span className="nav-agent-name">
+        Agent {details[0]}
+      </span>
+      <span className="nav-agent-domain">
+        {details[1]}
+      </span>
+    </div>
+  );
+}
 
 const services = [
   ["⌘", "Custom Business Automation"],
@@ -92,6 +122,51 @@ export default function Navigation() {
     };
   }, []);
 
+
+  useEffect(() => {
+    if (menu !== "agents") return;
+
+    function positionDropdown() {
+      const dropdown = nav.current?.querySelector<HTMLElement>(
+        ".nav-dropdown:has(.nav-agent-avatar)"
+      );
+
+      if (!dropdown) return;
+
+      dropdown.style.transform = "";
+      dropdown.style.maxHeight = "";
+      dropdown.style.overflowY = "";
+
+      if (window.innerWidth <= 1100) return;
+
+      const rect = dropdown.getBoundingClientRect();
+
+      let offset = 0;
+
+      if (rect.left < 16) {
+        offset = 16 - rect.left;
+      } else if (rect.right > window.innerWidth - 16) {
+        offset = window.innerWidth - 16 - rect.right;
+      }
+
+      dropdown.style.transform = `translateX(${offset}px)`;
+
+      const availableHeight = window.innerHeight - rect.top - 16;
+
+      if (rect.height > availableHeight) {
+        dropdown.style.maxHeight = `${Math.max(0, availableHeight)}px`;
+        dropdown.style.overflowY = "auto";
+      }
+    }
+
+    positionDropdown();
+
+    window.addEventListener("resize", positionDropdown);
+
+    return () =>
+      window.removeEventListener("resize", positionDropdown);
+  }, [menu]);
+
   function toggle(name: string) {
     setMenu(menu === name ? null : name);
   }
@@ -124,11 +199,11 @@ export default function Navigation() {
         <div
           className="nav-item"
           onMouseEnter={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu("industry");
           }}
           onMouseLeave={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu(null);
           }}
         >
@@ -175,11 +250,11 @@ export default function Navigation() {
         <div
           className="nav-item"
           onMouseEnter={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu("agents");
           }}
           onMouseLeave={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu(null);
           }}
         >
@@ -198,7 +273,7 @@ export default function Navigation() {
               </div>
 
               {agents[industry].map((agent) => (
-                agent === "Inventory Stockout Agent" ? (
+                agent === "Inventory Agent" ? (
                   <Link
                     className="nav-entry"
                     key={agent}
@@ -206,12 +281,12 @@ export default function Navigation() {
                     onClick={() => { setMenu(null); setMobileOpen(false); }}
                   >
                     <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
-                    {agent}
+                    <AgentLabel agent={agent} />
                   </Link>
                 ) : (
                   <div className="nav-entry" key={agent}>
                     <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
-                    {agent}
+                    <AgentLabel agent={agent} />
                   </div>
                 )
               ))}
@@ -230,11 +305,11 @@ export default function Navigation() {
         <div
           className="nav-item"
           onMouseEnter={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu("explore");
           }}
           onMouseLeave={() => {
-            if (window.matchMedia("(min-width: 769px) and (hover: hover)").matches)
+            if (window.matchMedia("(min-width: 1101px) and (hover: hover)").matches)
               setMenu(null);
           }}
         >
