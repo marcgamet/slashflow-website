@@ -38,7 +38,7 @@ const plans = [
       "Delegate recurring operational tasks to your AI agents.",
     price: "$299",
     period: "USD / month",
-    intro: "Everything in Assist, plus:",
+    intro: "Everything in Interact, plus:",
     features: [
       "Scheduled execution",
       "Event-based execution",
@@ -57,18 +57,17 @@ const plans = [
     period: "Custom subscription",
     intro: "Everything in Delegate, plus:",
     features: [
-      "Fully managed credit consumption",
       "Custom number of users",
-    ],
-    addons: [
+      "Credit management",
       "Custom system integrations",
-      "Custom business process automation",
-      "Custom agent skills",
-      "Dedicated AI environment",
-      "Local and offline AI models",
-      "EU AI Act compliance support",
+      "Multi-step automation",
+      "Custom agents",
+      "Private AI environment",
+      "Local and offline AI",
+      "EU AI Act compliance",
       "Premium service & support",
     ],
+    addons: [],
   },
 ];
 
@@ -135,7 +134,8 @@ export default function PricingPage() {
                   </ul>
                 </div>
 
-                <div className="pricing-inclusions pricing-addons">
+                {plan.addons.length > 0 && (
+<div className="pricing-inclusions pricing-addons">
                   <h4>Add-ons available:</h4>
                   <ul>
                     {plan.addons.map((addon) => (
@@ -148,6 +148,7 @@ export default function PricingPage() {
                     ))}
                   </ul>
                 </div>
+)}
               </article>
             ))}
           </div>

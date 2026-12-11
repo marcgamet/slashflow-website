@@ -4970,3 +4970,245 @@ html {
 }
 
 
+
+
+
+
+/* Supply Chain ecosystem illustration */
+
+.sci-heading {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 36px;
+}
+
+.sci-heading h2 {
+  margin: 16px 0;
+}
+
+.sci-heading p {
+  color: #b5b2c5;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.sci-scroll {
+  overflow: visible;
+}
+
+.sci-map {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 600;
+  isolation: isolate;
+}
+
+.sci-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sci-data-lines {
+  fill: none;
+  stroke: #64558d;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 5;
+}
+
+.sci-goods-lines {
+  fill: none;
+  stroke: #9584dc;
+  stroke-width: 1.5;
+}
+
+.sci-moving-goods {
+  fill: none;
+  stroke: #e9a16e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 18;
+  animation: sci-flow 1.6s linear infinite;
+}
+
+@keyframes sci-flow {
+  to { stroke-dashoffset: -40; }
+}
+
+.sci-building {
+  fill: #211e30;
+  stroke: #a398d6;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sci-window {
+  fill: #554773;
+}
+
+.sci-stage-labels {
+  fill: #d1cce3;
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+
+
+.sci-agent-position {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 18.5%;
+  z-index: 2;
+}
+
+.sci-agent-position:hover,
+.sci-agent-position:focus-within {
+  z-index: 20;
+}
+
+.sci-agent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  min-height: 68px;
+  background: #29243a;
+  border: 1px solid #625486;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+a.sci-agent {
+  cursor: pointer;
+}
+
+.sci-agent-position:hover .sci-agent,
+.sci-agent-position:focus-within .sci-agent {
+  background: #39304f;
+  border-color: #b7a3ff;
+  box-shadow: 0 0 24px rgba(101, 89, 195, .3);
+}
+
+.sci-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #39304f;
+}
+
+.sci-agent-label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sci-agent-label span {
+  color: #b3a2f1;
+  font-size: 11px;
+}
+
+.sci-agent-label strong {
+  font-size: clamp(11px, 1.15vw, 15px);
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: -.3px;
+}
+
+@media (max-width: 1050px) {
+  .sci-scroll {
+    overflow-x: auto;
+    padding: 20px 0;
+  }
+
+  .sci-map {
+    min-width: 1000px;
+  }
+
+  .sci-agent-label strong {
+    font-size: 12px;
+  }
+
+  .sci-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sci-moving-goods {
+    animation: none;
+  }
+}
+
+
+/* Supply Chain agent hover popups */
+
+.sci-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translate(-50%, 6px);
+  width: 280px;
+  padding: 20px;
+  border: 1px solid #7765ac;
+  border-radius: 14px;
+  background: #252136;
+  box-shadow: 0 16px 48px rgba(0,0,0,.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .18s, transform .18s, visibility .18s;
+}
+
+.sci-agent-position:hover .sci-tooltip,
+.sci-agent-position:focus-within .sci-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.sci-tooltip-name {
+  font-size: 12px;
+  color: #b3a2f1;
+  margin-bottom: 6px;
+}
+
+.sci-tooltip h3 {
+  font-size: 19px;
+  color: white;
+  margin: 0 0 10px;
+}
+
+.sci-tooltip p {
+  font-size: 14px;
+  color: #c6c1d5;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.sci-left .sci-tooltip {
+  left: 0;
+}
+
+.sci-right .sci-tooltip {
+  left: auto;
+  right: 0;
+}
+
+.sci-left:hover .sci-tooltip,
+.sci-right:hover .sci-tooltip,
+.sci-left:focus-within .sci-tooltip,
+.sci-right:focus-within .sci-tooltip {
+  transform: translate(0, 0);
+}
+
+.sci-top .sci-tooltip {
+  bottom: auto;
+  top: calc(100% + 12px);
+}

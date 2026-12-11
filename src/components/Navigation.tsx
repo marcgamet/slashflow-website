@@ -60,7 +60,7 @@ function AgentLabel({ agent }: { agent: string }) {
 }
 
 const services = [
-  ["⌘", "Custom Business Automation"],
+  ["⌘", "Multi-step Automation"],
   ["◎", "Custom Agents"],
   ["▣", "Private AI environment"],
   ["▤", "Local & Offline AI"],
@@ -289,7 +289,7 @@ function IndustryNavigation() {
                     href={agent === "Procurement Agent" ? "/supply-chain/agents/procurement" : "/supply-chain/agents/stockout-manager"}
                     onClick={() => { setMenu(null); setMobileOpen(false); }}
                   >
-                    <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
+                    <img className="nav-agent-avatar" src={agent === "Inventory Agent" ? "/iris.png" : "/stockout-agent.png"} alt="" />
                     <AgentLabel agent={agent} />
                   </Link>
                 ) : (

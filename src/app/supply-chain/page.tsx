@@ -1,3 +1,4 @@
+import SupplyChainIllustration from "@/components/SupplyChainIllustration";
 import AgentConversation from "@/components/AgentConversation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,12 +35,12 @@ const industries = [
 ];
 
 const benefits = [
-  ["Ease", "ease", "Make everyday work simpler and less time-consuming by removing repetitive tasks and unnecessary complexity from your operations."],
-  ["Peace", "peace", "Worry less about what could go wrong, knowing that your AI agents are monitoring your operations and proactively identifying potential issues."],
-  ["Decide", "decide", "Make better-informed decisions, faster, with access to relevant information, deeper insights and actionable recommendations whenever you need them."],
-  ["Delegate", "delegate", "Hand over tasks you no longer need to do yourself and free up your time to focus on work that brings greater value."],
-  ["Assign", "assign", "Entrust AI with entire operational responsibilities, allowing your agents to work autonomously towards defined business objectives."],
-  ["Transform", "transform", "Make previously impossible things possible by developing new capabilities and overcoming the limitations of time, resources and human capacity."]
+  ["Ease", "ease", "Simplify your everyday operations by reducing the manual work involved in checking inventory, preparing purchase orders, tracking shipments and following up with suppliers."],
+  ["Peace", "peace", "Worry less about stockouts, supplier delays and delivery disruptions, knowing that your AI agents continuously monitor your operations and proactively identify potential issues."],
+  ["Decide", "decide", "Make better-informed purchasing, replenishment and planning decisions by analysing demand, inventory levels, supplier performance, lead times and operational constraints."],
+  ["Delegate", "delegate", "Hand over repetitive tasks such as supplier follow-ups, inventory reconciliation, shipment tracking and operational reporting, freeing your team to focus on higher-value activities."],
+  ["Assign", "assign", "Entrust AI with entire operational responsibilities, such as preventing stockouts, coordinating replenishment or managing supplier performance, within your established business rules and approval processes."],
+  ["Transform", "transform", "Develop capabilities previously limited by time and resources, from continuous demand analysis and proactive risk management to intelligent coordination across your entire supply chain."]
 ];
 
 const journey = [
@@ -161,8 +162,8 @@ export default function SupplyChainHomePage() {
               <div className="eyebrow">A PRODUCT BY <a className="slash-brand-link" href="https://slash.co" target="_blank" rel="noopener noreferrer">SLASH</a></div>
               <h1>Specialised AI for Supply Chain</h1>
               <p className="home-lead">
-      From skilled AI agents to complete AI departments, SlashFlow helps supply chain companies optimise their operations, automate complex processes and progressively transform the way they work.
-    </p>
+  Prevent stockouts, optimise inventory, streamline procurement and delegate operational responsibilities to AI agents that understand your business.
+</p>
               <CTA demo />
             </div>
             <div className="home-hero-image">
@@ -170,6 +171,9 @@ export default function SupplyChainHomePage() {
             </div>
           </div>
         </section>
+
+      <SupplyChainIllustration />
+
 
         
 
