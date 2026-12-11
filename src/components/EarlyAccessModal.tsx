@@ -27,7 +27,7 @@ export default function EarlyAccessModal() {
     function openModal() {
       if (!element || element.open) return;
 
-      setStatus("Please enter a valid email address.");
+      setStatus("");
       setSubmitted(false);
       setSelected([]);
 
@@ -76,12 +76,7 @@ export default function EarlyAccessModal() {
   ) {
     event.preventDefault();
 
-    // Temporary success preview
-    if (process.env.NODE_ENV === "development") {
-      setStatus("");
-      setSubmitted(true);
-      return;
-    }
+    
 
 
     if (sending) return;
@@ -122,14 +117,7 @@ export default function EarlyAccessModal() {
 
     setStatus("");
 
-    // Temporary visual testing mode.
-    const preview =
-      process.env.NODE_ENV === "development";
-
-    if (preview) {
-      setSubmitted(true);
-      return;
-    }
+    
 
     const endpoint =
       process.env.NEXT_PUBLIC_EARLY_ACCESS_FORM_ENDPOINT;

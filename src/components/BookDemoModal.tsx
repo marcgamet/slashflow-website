@@ -59,7 +59,7 @@ export default function BookDemoModal() {
 
       setExpertMode(event.type === "open-expert-modal");
 
-      setStatus("Please enter a valid email address.\nPlease enter a valid phone number.");
+      setStatus("");
       setSubmitted(false);
       dialog.current?.showModal();
       document.body.style.overflow = "hidden";
@@ -93,10 +93,9 @@ export default function BookDemoModal() {
   ) {
     event.preventDefault();
 
-    // Temporary success preview
-    setStatus("");
-    setSubmitted(true);
-    return;
+    if (sending) return;
+
+    
 
 
     const fields = new FormData(event.currentTarget);

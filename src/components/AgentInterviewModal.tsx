@@ -56,11 +56,7 @@ export default function AgentInterviewModal() {
       if (!name || !(name in profiles)) return;
 
       setAgent(name);
-      setStatus(
-        process.env.NODE_ENV === "development"
-          ? "Please enter a valid email address."
-          : ""
-      );
+      setStatus("");
       setSubmitted(false);
 
       track("agent_interview_click", name);
@@ -101,12 +97,7 @@ export default function AgentInterviewModal() {
   ) {
     event.preventDefault();
 
-    // Temporary success preview
-    if (process.env.NODE_ENV === "development") {
-      setStatus("");
-      setSubmitted(true);
-      return;
-    }
+    
 
 
     if (sending) return;
@@ -124,11 +115,7 @@ export default function AgentInterviewModal() {
 
     setStatus("");
 
-    // Local design preview.
-    if (process.env.NODE_ENV === "development") {
-      setSubmitted(true);
-      return;
-    }
+    
 
     const endpoint =
       process.env.NEXT_PUBLIC_INTERVIEW_FORM_ENDPOINT;
