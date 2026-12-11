@@ -1,5 +1,8 @@
 "use client";
 
+import HomeNavigation from "./HomeNavigation";
+import { usePathname } from "next/navigation";
+
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -68,6 +71,12 @@ const services = [
 type Industry = keyof typeof agents;
 
 export default function Navigation() {
+  const pathname = usePathname();
+
+  return pathname === "/" ? <HomeNavigation /> : <IndustryNavigation />;
+}
+
+function IndustryNavigation() {
   const [industry, setIndustry] =
     useState<Industry>("Supply Chain");
 
@@ -176,7 +185,7 @@ export default function Navigation() {
       <div className="nav-inner">
         <Link href="/" className="brand-logo">
           <Image
-            src="/slashflow-logo.png"
+            src="/slashflow-logo.png" loading="eager"
             alt="Slashflow"
             width={1080}
             height={330}
@@ -277,7 +286,7 @@ export default function Navigation() {
                   <Link
                     className="nav-entry"
                     key={agent}
-                    href="/supply-chain/agents/stockout-manager"
+                    href={agent === "Procurement Agent" ? "/supply-chain/agents/procurement" : "/supply-chain/agents/stockout-manager"}
                     onClick={() => { setMenu(null); setMobileOpen(false); }}
                   >
                     <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />

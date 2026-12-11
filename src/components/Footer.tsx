@@ -11,7 +11,7 @@ export default function Footer() {
             alt="Slashflow"
             className="footer-logo"
           />
-          <h3>Give your business an AI department.</h3>
+          <h3>AI adoption, step by step.</h3>
           <p>
             Specialised AI agents, business process automation
             and managed AI environments designed around your
@@ -30,7 +30,7 @@ export default function Footer() {
 
           <div className="footer-column">
             <h4>Supply Chain AI Agents</h4>
-<Link href="/supply-chain/agents/stockout-manager">Procurement Agent</Link>
+<Link href="/supply-chain/agents/procurement">Procurement Agent</Link>
 <Link href="/supply-chain/agents/stockout-manager">Inventory Agent</Link>
 <Link href="/supply-chain/agents/stockout-manager">Inbound Logistics Agent</Link>
 <Link href="/supply-chain/agents/stockout-manager">Outbound Logistic Agent</Link>

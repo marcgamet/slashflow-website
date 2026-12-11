@@ -1,5 +1,5 @@
 export const stockout = {
-  name: "Inventory Stockout Agent",
+  name: "Inventory Agent",
   industry: "Supply Chain",
   headline: "Stay ahead of stockouts.",
   description:

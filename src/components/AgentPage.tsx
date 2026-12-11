@@ -1,3 +1,4 @@
+import InterviewButton from "./InterviewButton";
 import FeatureAccordion from "./FeatureAccordion";
 import CTA from "./CTA";
 import FAQ from "./FAQ";
@@ -56,14 +57,14 @@ export default function AgentPage({
     <>
       <section className="section">
         <div className="container agent-hero">
-          <AgentAvatar />
+          <AgentAvatar isParker={agent.name === "Procurement Agent"} />
 
           <div>
             <div className="eyebrow">
               {agent.name}
             </div>
 
-            <h1>Meet your {agent.name.startsWith("Inventory ") ? <>Inventory<br />{agent.name.slice(10)}</> : agent.name}.</h1>
+            <h1>Meet {agent.name === "Procurement Agent" ? "Parker" : "Iris"}.</h1>
             <h2 className="accent hero-subtitle">
               {agent.headline}
             </h2>
@@ -75,7 +76,10 @@ export default function AgentPage({
               ))}
             </ul>
 
-            <CTA />
+            <div className="agent-hero-actions">
+      <CTA />
+      <InterviewButton name={agent.name === "Procurement Agent" ? "Parker" : "Iris"} />
+    </div>
 
             <div className="small hero-price">
               Included in subscriptions from $199/month.
@@ -155,6 +159,7 @@ export default function AgentPage({
 
       <FAQ />
       <FinalCTA />
+      
       <Footer />
     </>
   );

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const plans = [
   {
-    name: "Assist",
+    name: "Interact",
     tagline: "Work with AI.",
     description:
       "Access skilled AI agents whenever you need them.",
@@ -49,7 +49,7 @@ const plans = [
     ],
   },
   {
-    name: "Business",
+    name: "Assign",
     tagline: "Make AI work your way.",
     description:
       "Build AI capabilities tailored to your business.",
@@ -114,11 +114,11 @@ export default function PricingPage() {
                 </div>
 
                 <div className={
-                  plan.name === "Business"
+                  plan.name === "Assign"
                     ? "pricing-business-action"
                     : "pricing-action"
                 }>
-                  <CTA demo={plan.name === "Business"} />
+                  <CTA demo={plan.name === "Assign"} />
                 </div>
 
                 <div className="pricing-inclusions">
