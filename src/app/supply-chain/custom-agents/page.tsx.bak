@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import SupplyChainServicePage from "@/components/SupplyChainServicePage";
+
+export const metadata: Metadata = {
+  title: "Custom Agents | Supply Chain | SlashFlow",
+  description: "Turn your supply chain expertise, operational policies and ways of working into specialised AI capabilities designed around your business.",
+};
+
+const data = {
+  "slug": "custom-agents",
+  "name": "Custom Agents",
+  "headline": "AI agents that work the way your supply chain works.",
+  "lead": "Every supply chain has its own operational constraints, procurement policies, inventory strategies and supplier relationships. We develop specialised AI agents that understand these specificities and apply your operational expertise to everyday decisions and activities.",
+  "diagram": [
+    "Industry expertise",
+    "Your business rules",
+    "Operational data",
+    "Agent skills",
+    "Evaluation",
+    "Continuous feedback"
+  ],
+  "diagramTitle": "Your custom AI agent",
+  "eyebrow": "BUILT AROUND YOUR OPERATIONS",
+  "sectionTitle": "Your supply chain. Your expertise. Your AI agents.",
+  "sectionLead": "Develop AI capabilities that reflect how your supply chain operates, rather than adapting your operations to generic AI capabilities.",
+  "capabilities": [
+  [
+    "Inventory management strategies",
+    "Apply your safety stock policies, replenishment rules, service level targets and inventory optimisation methodologies."
+  ],
+  [
+    "Procurement policies",
+    "Follow your supplier selection criteria, purchasing rules, approval thresholds and contractual obligations."
+  ],
+  [
+    "Operational constraints",
+    "Account for supplier lead times, warehouse capacity, minimum order quantities and transportation constraints."
+  ],
+  [
+    "Decision-making methodologies",
+    "Incorporate the way your supply chain experts assess risks, prioritise exceptions and make operational decisions."
+  ],
+  [
+    "Systems and operational data",
+    "Work with your ERP, WMS, TMS, planning tools and business-specific data structures."
+  ],
+  [
+    "Continuous improvement",
+    "Refine agent capabilities through operational experience, validated outcomes and feedback from your supply chain teams."
+  ]
+],
+  "exampleTitle": "An inventory agent that works your way.",
+  "exampleLead": "Rather than applying generic inventory management practices, your custom inventory agent learns to operate according to your company's specific requirements.",
+  "example": [
+  [
+    "Monitor inventory",
+    "Monitor inventory against your product-specific safety stock policies."
+  ],
+  [
+    "Assess stockout risks",
+    "Assess stockout risks based on demand, supplier lead times and incoming orders."
+  ],
+  [
+    "Evaluate replenishment options",
+    "Evaluate replenishment options across suppliers and warehouses."
+  ],
+  [
+    "Prioritise actions",
+    "Prioritise actions according to customer commitments, product criticality and operational costs."
+  ],
+  [
+    "Act within your policies",
+    "Recommend or execute actions within your purchasing and approval policies."
+  ],
+  [
+    "Improve continuously",
+    "Incorporate validated feedback from your inventory managers to improve future recommendations."
+  ]
+],
+  "processTitle": "Turn your operational expertise into lasting AI capabilities.",
+  "process": [
+  [
+    "Capture",
+    "Work with your supply chain experts to understand your processes, operational policies, decision-making methodologies and exceptions."
+  ],
+  [
+    "Develop",
+    "Translate this knowledge into specialised agent skills, connect your systems and evaluate performance against real operational scenarios."
+  ],
+  [
+    "Reinforce",
+    "Collect feedback from your teams, validate operational outcomes and progressively improve your agents' capabilities."
+  ]
+],
+  "faq": [
+  [
+    "Can an agent follow our existing inventory and procurement policies?",
+    "Yes. We develop agent skills around your operational policies, approval thresholds, replenishment strategies and business constraints."
+  ],
+  [
+    "Can we customise an existing SlashFlow supply chain agent?",
+    "Yes. Existing specialised agents can be extended with business-specific knowledge, operational skills and system integrations."
+  ],
+  [
+    "Can agents work with our existing ERP and warehouse systems?",
+    "Yes, subject to the available interfaces, integration capabilities and access permissions of your systems."
+  ],
+  [
+    "Can different warehouses have different operational rules?",
+    "Yes. Agents can account for location-specific policies, inventory targets, supplier relationships and operational constraints."
+  ],
+  [
+    "How do we ensure agents make appropriate decisions?",
+    "We evaluate agents against representative operational scenarios, define execution boundaries and establish human approval requirements where necessary."
+  ],
+  [
+    "Can our supply chain experts improve the agents over time?",
+    "Yes. Validated feedback and operational outcomes can be used to refine agent skills and decision-making methodologies."
+  ]
+],
+  "finalTitle": "Give your supply chain expertise a new way to scale."
+};
+
+export default function ServicePage() {
+  return <SupplyChainServicePage data={data} />;
+}

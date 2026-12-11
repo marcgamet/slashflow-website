@@ -1,0 +1,36 @@
+
+import type { Metadata } from "next";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Local & Offline AI | Supply Chain | SlashFlow",
+  description: "Deploy AI capabilities locally within warehouses, distribution centres and other facilities where connectivity, latency or confidentiality require local processing.",
+};
+
+export default function ServicePage() {
+  return (
+    <>
+      <div className="slashflow-home">
+        <section className="section home-hero ad-service-page">
+          <div className="container">
+            <div className="home-heading center">
+              <div className="eyebrow">LOCAL & OFFLINE AI</div>
+              <h1>AI wherever your operations need it.</h1>
+              <p>Deploy AI capabilities locally within warehouses, distribution centres and other facilities where connectivity, latency or confidentiality require local processing.</p>
+              <CTA demo />
+              <Link
+                href="/supply-chain/ai-department"
+                className="ad-back-link"
+              >
+                ← Explore your AI department
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer />
+    </>
+  );
+}

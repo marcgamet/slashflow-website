@@ -8,7 +8,13 @@ export default function InterviewButton({
   return (
     <button
       className="interview-link"
-      onClick={() => alert("Agent interviews coming soon.")}
+      onClick={() =>
+        window.dispatchEvent(
+          new CustomEvent("open-agent-interview", {
+            detail: { agent: name }
+          })
+        )
+      }
     >
       <svg width="18" height="18" viewBox="0 0 24 24"
         fill="none" stroke="currentColor" strokeWidth="1.6"

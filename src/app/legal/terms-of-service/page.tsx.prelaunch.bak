@@ -1,0 +1,630 @@
+import type { Metadata } from "next";
+import LegalDocument from "@/components/LegalDocument";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | SlashFlow",
+  description: "Terms governing SlashFlow subscriptions and AI services.",
+};
+
+export default function TermsOfServicePage() {
+  return (
+    <LegalDocument title="Terms of Service">
+
+      <h2>1. Introduction</h2>
+
+      <p>
+        These Terms of Service govern the provision and use of
+        SlashFlow, an artificial intelligence platform developed
+        and operated by Slash Digital Pte. Ltd., a company
+        incorporated in Singapore under UEN 201619202C.
+      </p>
+
+      <p>
+        Our registered address is 10 Anson Road, #33-04A
+        International Plaza, Singapore 079903.
+      </p>
+
+      <p>
+        In these Terms, "SlashFlow", "we", "us" and "our" refer
+        to Slash Digital Pte. Ltd. "Customer" refers to the
+        business or organisation purchasing or using our services.
+      </p>
+
+      <h2>2. Scope and eligibility</h2>
+
+      <p>
+        SlashFlow is intended exclusively for professional
+        and business use.
+      </p>
+
+      <p>
+        Individuals accepting these Terms on behalf of an
+        organisation represent that they have the authority
+        to bind that organisation.
+      </p>
+
+      <p>
+        These Terms apply to subscriptions, AI agents, custom
+        development, managed infrastructure, integrations and
+        related professional services.
+      </p>
+
+      <p>
+        Where a separately executed agreement, statement of work,
+        service level agreement or data processing agreement
+        conflicts with these Terms, the specific agreement
+        takes precedence within its applicable scope.
+      </p>
+
+      <h2>3. Description of services</h2>
+
+      <p>
+        SlashFlow provides specialised AI capabilities designed
+        to support business operations, assist decision-making
+        and automate authorised tasks.
+      </p>
+
+      <p>Services may include:</p>
+
+      <ul>
+        <li>Specialised industry AI agents.</li>
+        <li>On-demand operational assistance.</li>
+        <li>Scheduled, event-based and condition-based execution.</li>
+        <li>Multi-step business process automation.</li>
+        <li>Custom AI agent development and reinforcement.</li>
+        <li>Integration with customer business systems.</li>
+        <li>Dedicated AI infrastructure.</li>
+        <li>Local and offline AI deployments.</li>
+        <li>AI governance and regulatory compliance support.</li>
+        <li>Managed AI Department services.</li>
+      </ul>
+
+      <p>
+        Available capabilities depend on the selected subscription,
+        implementation scope and connected systems.
+      </p>
+
+      <h2>4. Subscription plans</h2>
+
+      <h3>Interact</h3>
+
+      <p>
+        Interact provides access to skilled AI agents for
+        on-demand interaction and task execution, subject
+        to applicable usage limits and permissions.
+      </p>
+
+      <h3>Delegate</h3>
+
+      <p>
+        Delegate includes Interact capabilities and enables
+        authorised tasks to be executed according to schedules,
+        events or predefined conditions.
+      </p>
+
+      <h3>Assign</h3>
+
+      <p>
+        Assign provides customer-specific AI capabilities,
+        configurations, integrations and operational automation
+        according to an agreed scope.
+      </p>
+
+      <h3>AI Department</h3>
+
+      <p>
+        AI Department services provide access to AI expertise,
+        infrastructure, development, governance and ongoing
+        operational support under a separately agreed service scope.
+      </p>
+
+      <h2>5. Orders and acceptance</h2>
+
+      <p>
+        A subscription or service order becomes binding upon
+        acceptance through the applicable ordering process,
+        execution of a commercial agreement or another
+        mutually agreed method.
+      </p>
+
+      <p>
+        The applicable order specifies the purchased services,
+        pricing, billing frequency, usage allowances and
+        additional commercial conditions.
+      </p>
+
+      <h2>6. Pricing and payment</h2>
+
+      <p>
+        Subscription fees and service charges are those stated
+        in the applicable order or commercial agreement.
+      </p>
+
+      <p>
+        Unless otherwise specified, prices are expressed
+        in United States dollars and exclude applicable taxes,
+        duties and government charges.
+      </p>
+
+      <p>
+        Custom integrations, additional AI consumption,
+        dedicated infrastructure, implementation and professional
+        services may be charged separately.
+      </p>
+
+      <p>
+        Customers are responsible for paying fees when due.
+        We may suspend services for overdue payments following
+        reasonable notice, subject to the applicable agreement.
+      </p>
+
+      <h2>7. AI credits and usage allowances</h2>
+
+      <p>
+        Certain AI capabilities may be subject to usage-based
+        consumption, credit allowances or operational limits.
+      </p>
+
+      <p>
+        Consumption may vary depending on task complexity,
+        model usage, data processing requirements, connected
+        systems and execution frequency.
+      </p>
+
+      <p>
+        Credit pricing, included allowances, additional
+        consumption charges and any expiration rules are
+        specified in the applicable order or pricing information.
+      </p>
+
+      <h2>8. Renewal and cancellation</h2>
+
+      <p>
+        Recurring subscriptions renew automatically for
+        successive billing periods unless cancelled before
+        the next renewal date.
+      </p>
+
+      <p>
+        Customers may cancel their standard monthly subscription
+        at any time. Cancellation takes effect at the end of
+        the current paid billing period.
+      </p>
+
+      <p>
+        Unless otherwise required by law or agreed in writing,
+        cancellation does not entitle the Customer to a
+        prorated refund for the unused portion of that period.
+      </p>
+
+      <p>
+        Custom development, dedicated infrastructure and
+        AI Department services may be subject to separate
+        minimum commitments and termination provisions.
+      </p>
+
+      <h2>9. Implementation and custom services</h2>
+
+      <p>
+        Certain services require initial configuration,
+        system integration, operational discovery, testing
+        and validation before production deployment.
+      </p>
+
+      <p>
+        Implementation fees, deliverables, dependencies,
+        acceptance criteria and timelines are defined in
+        the applicable quotation or statement of work.
+      </p>
+
+      <p>
+        Changes to an agreed scope may result in additional
+        charges and revised delivery timelines.
+      </p>
+
+      <h2>10. Customer responsibilities</h2>
+
+      <p>The Customer is responsible for:</p>
+
+      <ul>
+        <li>Providing accurate and lawful operational information.</li>
+        <li>Maintaining appropriate access permissions and account security.</li>
+        <li>Ensuring the availability of required connected systems.</li>
+        <li>Defining relevant business rules and execution boundaries.</li>
+        <li>Reviewing AI outputs where appropriate.</li>
+        <li>Establishing suitable human approval and escalation procedures.</li>
+        <li>Ensuring that its use of the services complies with applicable laws.</li>
+        <li>Informing SlashFlow of material changes to its operational requirements.</li>
+      </ul>
+
+      <h2>11. Autonomous AI execution</h2>
+
+      <p>
+        Where enabled, AI agents may execute tasks without
+        an individual instruction for each execution.
+      </p>
+
+      <p>
+        Autonomous execution is governed by the agreed
+        configuration, system permissions, business rules,
+        execution conditions and approval requirements.
+      </p>
+
+      <p>
+        Depending on the agreed implementation, agents may
+        create or modify records, initiate communications,
+        prepare transactions or perform other authorised actions.
+      </p>
+
+      <p>
+        The Customer must establish appropriate operational
+        controls, including financial thresholds, escalation
+        rules and approval requirements for sensitive actions.
+      </p>
+
+      <p>
+        SlashFlow remains responsible for its contractual
+        obligations concerning the implementation and operation
+        of the agreed controls.
+      </p>
+
+      <h2>12. AI limitations and human oversight</h2>
+
+      <p>
+        Artificial intelligence systems may produce inaccurate,
+        incomplete, inconsistent or unexpected outputs.
+      </p>
+
+      <p>
+        AI-generated recommendations and outputs should be
+        evaluated in the context of their intended use,
+        particularly where they may have significant
+        financial, legal, safety or operational consequences.
+      </p>
+
+      <p>
+        Unless expressly agreed otherwise, SlashFlow does
+        not guarantee specific commercial outcomes, stock
+        availability, cost reductions, forecasting accuracy
+        or operational performance improvements.
+      </p>
+
+      <p>
+        AI agents do not replace qualified professionals
+        where professional judgement or authorisation
+        is legally required.
+      </p>
+
+      <h2>13. Acceptable use</h2>
+
+      <p>The Customer must not use SlashFlow to:</p>
+
+      <ul>
+        <li>Conduct unlawful, fraudulent or deceptive activities.</li>
+        <li>Access systems or information without authorisation.</li>
+        <li>Infringe intellectual property or privacy rights.</li>
+        <li>Distribute malicious software or compromise system security.</li>
+        <li>Circumvent agreed security controls or usage restrictions.</li>
+        <li>Conduct prohibited AI practices under applicable legislation.</li>
+        <li>Misrepresent AI-generated interactions where disclosure is legally required.</li>
+      </ul>
+
+      <h2>14. Third-party systems and AI providers</h2>
+
+      <p>
+        SlashFlow may integrate with third-party software,
+        cloud services, AI models and business applications.
+      </p>
+
+      <p>
+        The availability and functionality of these integrations
+        may depend on third-party interfaces, permissions,
+        commercial terms and technical limitations.
+      </p>
+
+      <p>
+        Customers are responsible for maintaining the licences
+        and authorisations required for their own third-party systems.
+      </p>
+
+      <p>
+        We are not responsible for failures originating solely
+        from third-party systems outside our reasonable control,
+        without prejudice to our own contractual obligations.
+      </p>
+
+      <h2>15. Dedicated, local and offline AI environments</h2>
+
+      <p>
+        Dedicated AI infrastructure, private environments
+        and locally hosted AI models may be provided under
+        separately agreed technical and commercial arrangements.
+      </p>
+
+      <p>
+        Hosting regions, connectivity restrictions, infrastructure
+        ownership, access controls, maintenance responsibilities
+        and security requirements are defined for each deployment.
+      </p>
+
+      <p>
+        Offline operation applies only to the components
+        and configurations expressly identified as offline.
+      </p>
+
+      <h2>16. Service availability and support</h2>
+
+      <p>
+        We use reasonable efforts to maintain the availability,
+        security and performance of the services.
+      </p>
+
+      <p>
+        Service interruptions may occur due to maintenance,
+        updates, infrastructure incidents, third-party failures
+        or other technical circumstances.
+      </p>
+
+      <p>
+        Standard support is provided according to the
+        applicable subscription.
+      </p>
+
+      <p>
+        Premium support, monitoring, incident response,
+        availability commitments and escalation arrangements
+        are defined in the applicable service level agreement.
+      </p>
+
+      <h2>17. Customer data and confidentiality</h2>
+
+      <p>
+        As between the parties, the Customer retains its
+        rights in the operational data, documents and other
+        materials it provides to SlashFlow.
+      </p>
+
+      <p>
+        The Customer authorises SlashFlow to process such
+        information as necessary to provide the agreed services.
+      </p>
+
+      <p>
+        Each party shall protect the other party's confidential
+        information using reasonable safeguards and shall
+        disclose it only to authorised persons with a
+        legitimate need to access it.
+      </p>
+
+      <p>
+        Confidentiality obligations do not apply to information
+        that is lawfully public, independently developed,
+        lawfully obtained without confidentiality restrictions
+        or required to be disclosed by law.
+      </p>
+
+      <h2>18. AI training and continuous improvement</h2>
+
+      <p>
+        Customer operational data will not be used to train
+        shared AI models without explicit customer authorisation.
+      </p>
+
+      <p>
+        Customer-specific agent evaluation, reinforcement,
+        configuration and improvement may be performed as
+        part of the agreed services.
+      </p>
+
+      <p>
+        Subject to applicable law and contractual restrictions,
+        SlashFlow may use genuinely anonymised and aggregated
+        service performance information to improve its platform.
+      </p>
+
+      <h2>19. Personal data protection</h2>
+
+      <p>
+        Each party shall comply with its respective obligations
+        under applicable data protection legislation.
+      </p>
+
+      <p>
+        Where SlashFlow processes personal data on behalf
+        of the Customer, the applicable data processing
+        agreement governs such processing.
+      </p>
+
+      <p>
+        Further information is available in our
+        {" "}<a href="/legal/privacy-policy">Privacy Policy</a>.
+      </p>
+
+      <h2>20. Intellectual property</h2>
+
+      <p>
+        SlashFlow retains ownership of its pre-existing
+        technology, platform, software, methodologies,
+        reusable components and general AI capabilities.
+      </p>
+
+      <p>
+        The Customer retains its rights in its pre-existing
+        intellectual property, business information and
+        proprietary materials.
+      </p>
+
+      <p>
+        During the subscription period, the Customer receives
+        a limited, non-exclusive right to use the subscribed
+        services for its internal business purposes.
+      </p>
+
+      <p>
+        Ownership and licensing of custom deliverables,
+        customer-specific developments and AI-generated
+        outputs are subject to the applicable commercial
+        agreement and relevant third-party licence terms.
+      </p>
+
+      <h2>21. EU AI Act and regulatory compliance</h2>
+
+      <p>
+        Where applicable, the parties shall comply with their
+        respective obligations under Regulation (EU) 2024/1689
+        (the EU AI Act) and other relevant AI legislation.
+      </p>
+
+      <p>
+        The respective roles and obligations of the parties
+        depend on the intended purpose, risk classification,
+        deployment configuration and actual use of the AI system.
+      </p>
+
+      <p>
+        Customers must inform SlashFlow of intended uses
+        that may trigger additional regulatory requirements,
+        including potentially high-risk applications.
+      </p>
+
+      <p>
+        Where agreed, SlashFlow may provide technical
+        documentation, risk management, monitoring,
+        traceability and human oversight capabilities
+        to support regulatory compliance.
+      </p>
+
+      <p>
+        Purchasing a SlashFlow subscription does not, by
+        itself, constitute certification of the Customer's
+        regulatory compliance.
+      </p>
+
+      <h2>22. Warranties</h2>
+
+      <p>
+        SlashFlow shall provide its services with reasonable
+        care and skill and in accordance with the applicable
+        contractual commitments.
+      </p>
+
+      <p>
+        Except as expressly agreed or required by law,
+        we do not warrant that AI outputs will be error-free,
+        that all services will operate without interruption,
+        or that the services will achieve a particular
+        business outcome.
+      </p>
+
+      <h2>23. Limitation of liability</h2>
+
+      <p>
+        To the extent permitted by applicable law, neither
+        party shall be liable for indirect or consequential
+        losses arising from the services, except where
+        otherwise agreed in writing.
+      </p>
+
+      <p>
+        Any applicable aggregate liability cap and exceptions
+        shall be governed by the relevant customer agreement.
+      </p>
+
+      <p>
+        Nothing in these Terms excludes or limits liability
+        that cannot lawfully be excluded or limited.
+      </p>
+
+      <h2>24. Suspension and termination</h2>
+
+      <p>
+        We may suspend or terminate access where reasonably
+        necessary to address material contractual breaches,
+        security threats, unlawful use or overdue payments.
+      </p>
+
+      <p>
+        Where reasonably practicable, notice and an opportunity
+        to remedy the issue will be provided before termination.
+      </p>
+
+      <p>
+        Immediate suspension may be necessary where continued
+        operation creates a material security, legal or
+        operational risk.
+      </p>
+
+      <h2>25. Data following termination</h2>
+
+      <p>
+        Following termination, customer access to the
+        subscribed services will cease in accordance with
+        the applicable agreement.
+      </p>
+
+      <p>
+        Data export, transition assistance, deletion and
+        backup retention arrangements are governed by
+        the applicable customer agreement, data processing
+        agreement and legal requirements.
+      </p>
+
+      <h2>26. Force majeure</h2>
+
+      <p>
+        Neither party shall be responsible for delays or
+        failures caused by circumstances beyond its reasonable
+        control, provided that it takes reasonable measures
+        to mitigate their impact.
+      </p>
+
+      <h2>27. Changes to services and terms</h2>
+
+      <p>
+        SlashFlow may update its services and these Terms
+        to reflect technical, commercial, operational
+        or regulatory developments.
+      </p>
+
+      <p>
+        Material changes affecting existing subscriptions
+        will be communicated with reasonable notice and
+        applied in accordance with the relevant customer
+        agreement and applicable law.
+      </p>
+
+      <h2>28. Governing law and jurisdiction</h2>
+
+      <p>
+        These Terms are governed by the laws of Singapore.
+      </p>
+
+      <p>
+        The parties shall first seek to resolve disputes
+        through good-faith discussions.
+      </p>
+
+      <p>
+        Unless otherwise agreed in writing, disputes shall
+        be subject to the exclusive jurisdiction of the
+        courts of Singapore, without prejudice to mandatory
+        applicable laws.
+      </p>
+
+      <h2>29. Contact</h2>
+
+      <p>
+        For contractual or legal enquiries, please contact
+        {" "}<a href="mailto:legal@slash.co">legal@slash.co</a>.
+      </p>
+
+      <p>
+        Slash Digital Pte. Ltd.<br />
+        10 Anson Road, #33-04A International Plaza<br />
+        Singapore 079903<br />
+        UEN: 201619202C
+      </p>
+
+    </LegalDocument>
+  );
+}

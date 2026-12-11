@@ -1,0 +1,36 @@
+
+import type { Metadata } from "next";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Custom Agents | Supply Chain | SlashFlow",
+  description: "Develop specialised AI agents around your supply chain expertise, operational responsibilities, business rules and ways of working.",
+};
+
+export default function ServicePage() {
+  return (
+    <>
+      <div className="slashflow-home">
+        <section className="section home-hero ad-service-page">
+          <div className="container">
+            <div className="home-heading center">
+              <div className="eyebrow">CUSTOM AGENTS</div>
+              <h1>AI agents that work your way.</h1>
+              <p>Develop specialised AI agents around your supply chain expertise, operational responsibilities, business rules and ways of working.</p>
+              <CTA demo />
+              <Link
+                href="/supply-chain/ai-department"
+                className="ad-back-link"
+              >
+                ← Explore your AI department
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer />
+    </>
+  );
+}

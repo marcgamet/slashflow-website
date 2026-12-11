@@ -60,12 +60,12 @@ function AgentLabel({ agent }: { agent: string }) {
 }
 
 const services = [
-  ["⌘", "Multi-step Automation"],
-  ["◎", "Custom Agents"],
-  ["▣", "Private AI environment"],
-  ["▤", "Local & Offline AI"],
-  ["◇", "EU AI Act compliance"],
-  ["☆", "Premium Service & Support"],
+  ["⌘", "Multi-step Automation", "/supply-chain/multi-step-automation"],
+  ["◎", "Custom Agents", "/supply-chain/custom-agents"],
+  ["▣", "Private AI environment", "/supply-chain/private-ai-environment"],
+  ["▤", "Local & Offline AI", "/supply-chain/local-offline-ai"],
+  ["◇", "EU AI Act compliance", "/supply-chain/eu-ai-act-compliance"],
+  ["☆", "Premium Service & Support", "/supply-chain/premium-support"],
 ];
 
 type Industry = keyof typeof agents;
@@ -73,10 +73,19 @@ type Industry = keyof typeof agents;
 export default function Navigation() {
   const pathname = usePathname();
 
+  if (pathname.startsWith("/legal")) {
+    return (
+      <div className="legal-page-navigation">
+        <HomeNavigation />
+      </div>
+    );
+  }
+
   return pathname === "/" ? <HomeNavigation /> : <IndustryNavigation />;
 }
 
 function IndustryNavigation() {
+  const pathname = usePathname();
   const [industry, setIndustry] =
     useState<Industry>("Supply Chain");
 
@@ -227,16 +236,18 @@ function IndustryNavigation() {
           {menu === "industry" && (
             <div className="nav-dropdown industry-menu">
               {(Object.keys(agents) as Industry[]).map(item => (
-                <button
+                <Link
                   className="nav-entry"
                   key={item}
+                  href={`/${item.toLowerCase().replace(/ /g, "-")}`}
                   onClick={() => {
                     setIndustry(item);
                     setMenu(null);
+                    setMobileOpen(false);
                   }}
                 >
                   {item}
-                </button>
+                </Link>
               ))}
             </div>
           )}
@@ -246,7 +257,7 @@ function IndustryNavigation() {
 
         <Link
           className="nav-button"
-          href="/supply-chain"
+          href={`/${industry.toLowerCase().replace(/ /g, "-")}`}
           onClick={() => {
             setMenu(null);
             setMobileOpen(false);
@@ -336,7 +347,11 @@ function IndustryNavigation() {
                 EXPAND YOUR CAPABILITIES
               </div>
 
-              <div className="nav-entry department-entry">
+              <Link
+                href="/supply-chain/ai-department"
+                className="nav-entry department-entry"
+                onClick={() => { setMenu(null); setMobileOpen(false); }}
+              >
                 <span className="nav-icon">✳</span>
                 <div>
                   AI Department
@@ -344,15 +359,23 @@ function IndustryNavigation() {
                     From $3,000/m
                   </div>
                 </div>
-              </div>
+              </Link>
 
               <div className="nav-divider" />
 
-              {services.map(([icon, name]) => (
-                <div className="nav-entry" key={name}>
+              {services.map(([icon, name, href]) => (
+                <Link
+                  href={href}
+                  className="nav-entry"
+                  key={name}
+                  onClick={() => {
+                    setMenu(null);
+                    setMobileOpen(false);
+                  }}
+                >
                   <span className="nav-icon">{icon}</span>
                   {name}
-                </div>
+                </Link>
               ))}
             </div>
           )}
@@ -371,7 +394,7 @@ function IndustryNavigation() {
           onClick={() => {
             setMenu(null);
             setMobileOpen(false);
-            alert("Demo booking coming soon.");
+            window.dispatchEvent(new Event("open-demo-modal"));
           }}
         >
           Book a demo

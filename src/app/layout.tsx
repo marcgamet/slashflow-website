@@ -1,3 +1,6 @@
+import AgentInterviewModal from "@/components/AgentInterviewModal";
+import EarlyAccessModal from "@/components/EarlyAccessModal";
+import BookDemoModal from "@/components/BookDemoModal";
 import type { Metadata } from "next";
 import Navigation from "@/components/Navigation";
 import "./globals.css";
@@ -17,6 +20,9 @@ export default function RootLayout({
       <body>
         <Navigation />
         <main>{children}</main>
+        <BookDemoModal />
+      <EarlyAccessModal />
+      <AgentInterviewModal />
       </body>
     </html>
   );

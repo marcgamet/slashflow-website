@@ -1,0 +1,36 @@
+
+import type { Metadata } from "next";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Multi-step Automation | Supply Chain | SlashFlow",
+  description: "Connect agents, business systems and operational processes to automate replenishment, procurement, stock transfers and shipment exception management.",
+};
+
+export default function ServicePage() {
+  return (
+    <>
+      <div className="slashflow-home">
+        <section className="section home-hero ad-service-page">
+          <div className="container">
+            <div className="home-heading center">
+              <div className="eyebrow">MULTI-STEP AUTOMATION</div>
+              <h1>Automate complex supply chain operations.</h1>
+              <p>Connect agents, business systems and operational processes to automate replenishment, procurement, stock transfers and shipment exception management.</p>
+              <CTA demo />
+              <Link
+                href="/supply-chain/ai-department"
+                className="ad-back-link"
+              >
+                ← Explore your AI department
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer />
+    </>
+  );
+}

@@ -40,7 +40,7 @@ export default function HomeNavigation() {
           <a
             key={id}
             className="nav-button"
-            href={`#${id}`}
+            href={`/#${id}`}
             onClick={() => setOpen(false)}
           >
             {label}

@@ -366,6 +366,50 @@ export default function SupplyChainHomePage() {
           </div>
         </section>
 
+        <section className="section" id="industry-experts">
+          <div className="container">
+            <div className="home-heading center industry-experts-heading">
+              <div className="eyebrow">REAL INDUSTRY EXPERTISE</div>
+              <h2>Built with people who know your industry.</h2>
+              <p>
+                We collaborate with experienced supply chain professionals
+                to translate decades of operational knowledge, methodologies
+                and decision-making expertise into specialised AI capabilities.
+              </p>
+              <p>Meet one of the experts behind our agents.</p>
+            </div>
+
+            <article className="industry-expert-profile">
+              <div className="industry-expert-photo">
+                <img
+                  src="/home/rob-den-otter.webp"
+                  alt="Rob den Otter"
+                />
+              </div>
+
+              <div className="industry-expert-copy">
+                <div className="eyebrow">SUPPLY CHAIN EXPERT</div>
+                <h3>Rob den Otter</h3>
+
+                <div className="industry-expert-experience">
+                  25+ years
+                </div>
+
+                <p className="industry-expert-caption">
+                  Leading supply chain transformations.
+                </p>
+
+                <p className="industry-expert-description">
+                  Rob helps shape our approach to stockout risk management,
+                  advising on strategic decisions and defining which
+                  operational risks warrant escalation.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+
         
 
 <section className="section" id="slash-company">

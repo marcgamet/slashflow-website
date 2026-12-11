@@ -2,7 +2,7 @@
 
 
 
-const questions = [
+const defaultQuestions = [
   [
     "How do Slashflow agents work?",
     "Slashflow agents combine specialised operational knowledge, AI capabilities and connections to your business systems to assist your teams and execute tasks within defined boundaries."
@@ -41,7 +41,11 @@ const questions = [
   ]
 ];
 
-export default function FAQ() {
+export default function FAQ({
+  questions = defaultQuestions,
+}: {
+  questions?: string[][];
+} = {}) {
   return (
     <section className="section surface faq-section">
       <div className="container">

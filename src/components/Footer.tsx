@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 
 export default function Footer() {
@@ -23,32 +25,32 @@ export default function Footer() {
 
           <div className="footer-column">
             <h4>Industries</h4>
-            <span>Supply Chain</span>
-            <span>Hospitality</span>
-            <span>Healthcare</span>
+            <Link href="/supply-chain">Supply Chain</Link>
+            <Link href="/hospitality">Hospitality</Link>
+            <Link href="/healthcare">Healthcare</Link>
           </div>
 
           <div className="footer-column">
             <h4>Supply Chain AI Agents</h4>
 <Link href="/supply-chain/agents/procurement">Procurement Agent</Link>
 <Link href="/supply-chain/agents/stockout-manager">Inventory Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Inbound Logistics Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Outbound Logistic Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Master Data Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Customer Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Returns Agent</Link>
-<Link href="/supply-chain/agents/stockout-manager">Planning Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Inbound Logistics Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Outbound Logistic Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Master Data Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Customer Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Returns Agent</Link>
+<Link href="/supply-chain#supply-chain-agents">Planning Agent</Link>
 </div>
 
           <div className="footer-column">
             <h4>AI Solutions & Services</h4>
-            <span>AI Department</span>
-            <span>Custom Business Automation</span>
-            <span>Custom AI Agents</span>
-            <span>Private AI Environment</span>
-            <span>Local & Offline AI</span>
-            <span>EU AI Act Compliance</span>
-            <span>Premium Service & Support</span>
+            <Link href="/supply-chain/ai-department">AI Department</Link>
+            <Link href="/supply-chain/multi-step-automation">Multi-step Automation</Link>
+            <Link href="/supply-chain/custom-agents">Custom Agents</Link>
+            <Link href="/supply-chain/private-ai-environment">Private AI Environment</Link>
+            <Link href="/supply-chain/local-offline-ai">Local & Offline AI</Link>
+            <Link href="/supply-chain/eu-ai-act-compliance">EU AI Act Compliance</Link>
+            <Link href="/supply-chain/premium-support">Premium Service & Support</Link>
           </div>
 
           <div className="footer-column">
@@ -61,7 +63,13 @@ export default function Footer() {
               About Slash
             </a>
             <Link href="/supply-chain/pricing">Pricing</Link>
-            <span>Book a demo</span>
+            <button
+              type="button"
+              className="footer-demo-link"
+              onClick={() => window.dispatchEvent(new Event("open-demo-modal"))}
+            >
+              Book a demo
+            </button>
           </div>
 
         </div>
@@ -69,8 +77,9 @@ export default function Footer() {
         <div className="footer-bottom">
           <span>© 2026 Slash Digital Pte. Ltd.</span>
           <div className="footer-legal">
-            <span>Privacy Policy</span>
-            <span>Terms of Service</span>
+            <Link href="/legal/legal-notice" target="_blank" rel="noopener noreferrer">Legal Notice</Link>
+              <Link href="/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>
+            <Link href="/legal/terms-of-service" target="_blank" rel="noopener noreferrer">Terms of Use</Link>
           </div>
         </div>
 

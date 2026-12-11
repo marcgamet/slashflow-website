@@ -1,0 +1,36 @@
+
+import type { Metadata } from "next";
+import CTA from "@/components/CTA";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Private AI Environment | Supply Chain | SlashFlow",
+  description: "Operate your supply chain AI capabilities within a dedicated environment designed around your data, security and operational requirements.",
+};
+
+export default function ServicePage() {
+  return (
+    <>
+      <div className="slashflow-home">
+        <section className="section home-hero ad-service-page">
+          <div className="container">
+            <div className="home-heading center">
+              <div className="eyebrow">PRIVATE AI ENVIRONMENT</div>
+              <h1>Your own private AI environment.</h1>
+              <p>Operate your supply chain AI capabilities within a dedicated environment designed around your data, security and operational requirements.</p>
+              <CTA demo />
+              <Link
+                href="/supply-chain/ai-department"
+                className="ad-back-link"
+              >
+                ← Explore your AI department
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Footer />
+    </>
+  );
+}

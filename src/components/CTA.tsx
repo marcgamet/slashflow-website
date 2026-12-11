@@ -2,14 +2,19 @@
 
 export default function CTA({
   demo = true,
+  demoOnly = false,
+  demoLabel = "Book a demo",
 }: {
   demo?: boolean;
+  demoOnly?: boolean;
+  demoLabel?: string;
 }) {
   return (
     <div className="actions">
+      {!demoOnly && (
       <button
         className="cta"
-        onClick={() => alert("Early access registration coming soon.")}
+        onClick={() => window.dispatchEvent(new Event("open-early-access-modal"))}
       >
         Get early access
         <span className="cta-arrow">
@@ -27,12 +32,19 @@ export default function CTA({
         </span>
       </button>
 
-      {demo && (
+      )}
+      {(demo || demoOnly) && (
         <button
           className="secondary"
-          onClick={() => alert("Demo booking coming soon.")}
+          onClick={() => window.dispatchEvent(
+              new Event(
+                demoLabel === "Talk to an expert"
+                  ? "open-expert-modal"
+                  : "open-demo-modal"
+              )
+            )}
         >
-          Book a demo
+          {demoLabel}
         </button>
       )}
     </div>
