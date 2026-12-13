@@ -4,7 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function HomeNavigation() {
+export default function HomeNavigation({
+  articleMode = false,
+}: {
+  articleMode?: boolean;
+} = {}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -32,7 +36,16 @@ export default function HomeNavigation() {
 
         <div className="nav-spacer" />
 
-        {[
+        {articleMode ? (
+          <Link
+            href="/"
+            className="nav-button"
+            onClick={() => setOpen(false)}
+          >
+            Discover SlashFlow
+          </Link>
+        ) : (
+          [
           ["Industries", "industries"],
           ["Our approach", "approach"],
           ["About us", "slash-company"]
@@ -45,7 +58,8 @@ export default function HomeNavigation() {
           >
             {label}
           </a>
-        ))}
+        ))
+        )}
 
         
       </div>

@@ -8299,3 +8299,16 @@ footer button {
   }
 }
 
+
+/* Article header spacing */
+
+.slashflow-home .article-hero {
+  padding-top: 130px;
+}
+
+@media (max-width: 640px) {
+  .slashflow-home .article-hero {
+    padding-top: 85px;
+  }
+}
+

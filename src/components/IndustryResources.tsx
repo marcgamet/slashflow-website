@@ -51,7 +51,9 @@ export default function IndustryResources({
 
           <p className="home-lead">
             Explore insights, practical guides and real-world use
-            cases to help your {name.toLowerCase()} business adopt AI, one step at a time.
+            cases to help your {industry === "ai-adoption"
+              ? "business"
+              : `${name.toLowerCase()} business`} adopt AI, one step at a time.
           </p>
         </div>
       </section>
@@ -64,7 +66,13 @@ export default function IndustryResources({
         <ResourcesGrid industry={industry} />
       </Suspense>
 
-      <Footer />
+      {industry === "ai-adoption" ? (
+        <div className="homepage-footer">
+          <Footer industry="ai-adoption" />
+        </div>
+      ) : (
+        <Footer industry={industry} />
+      )}
     </div>
   );
 }

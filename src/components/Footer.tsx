@@ -3,15 +3,27 @@ import { usePathname } from "next/navigation";
 
 import Link from "next/link";
 
-export default function Footer() {
+export default function Footer({
+  industry,
+}: {
+  industry?: string;
+} = {}) {
   const pathname = usePathname();
 
   const resourcesIndustry =
-    pathname?.startsWith("/hospitality")
-      ? "hospitality"
-      : pathname?.startsWith("/healthcare")
-        ? "healthcare"
-        : "supply-chain";
+    industry ||
+    (pathname?.startsWith("/supply-chain")
+      ? "supply-chain"
+      : pathname?.startsWith("/hospitality")
+        ? "hospitality"
+        : pathname?.startsWith("/healthcare")
+          ? "healthcare"
+          : "ai-adoption");
+
+  const resourcesHref =
+    resourcesIndustry === "ai-adoption"
+      ? "/resources"
+      : `/${resourcesIndustry}/resources`;
 
   return (
     <footer className="site-footer">
@@ -72,7 +84,7 @@ export default function Footer() {
             >
               About Slash
             </a>
-            <Link href={`/${resourcesIndustry}/resources`}>Resources</Link>
+            <Link href={resourcesHref}>Resources</Link>
             <Link href="/supply-chain/pricing">Pricing</Link>
             <button
               type="button"

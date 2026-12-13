@@ -1,5 +1,6 @@
+import Navigation from "@/components/Navigation";
+import FinalCTA from "@/components/FinalCTA";
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PortableText } from "@portabletext/react";
@@ -97,23 +98,20 @@ async function ArticleContent({ params }: Props) {
 
   if (!article) notFound();
 
-  const industry = ["supply-chain", "hospitality", "healthcare"]
-    .includes(article.industry)
+  const industry = [
+    "supply-chain",
+    "hospitality",
+    "healthcare",
+  ].includes(article.industry)
     ? article.industry
-    : "supply-chain";
+    : "ai-adoption";
 
   return (
     <div className="slashflow-home">
+      <Navigation articleIndustry={industry} />
 
       <section className="section article-hero">
         <div className="container article-header">
-
-          <Link
-            href={`/${industry}/resources`}
-            className="article-back-link"
-          >
-            ← Back to resources
-          </Link>
 
           <div className="article-category">
             {article.category || "AI Adoption"}
@@ -191,27 +189,20 @@ async function ArticleContent({ params }: Props) {
         )}
       </article>
 
-      <section className="article-bottom-cta">
-        <div className="eyebrow">
-          YOUR AI TRANSFORMATION JOURNEY
+      <FinalCTA
+        title="What could AI bring to your business?"
+        description="Discover how specialised AI agents can help you simplify operations and take on new responsibilities."
+        demoOnly
+        demoLabel="Talk to an expert"
+      />
+
+      {industry === "ai-adoption" ? (
+        <div className="homepage-footer">
+          <Footer industry="ai-adoption" />
         </div>
-
-        <h2>What could AI bring to your business?</h2>
-
-        <p>
-          Discover how specialised AI agents can help you
-          simplify operations and take on new responsibilities.
-        </p>
-
-        <Link
-          href={`/${industry}`}
-          className="article-cta-button"
-        >
-          Explore SlashFlow →
-        </Link>
-      </section>
-
-      <Footer />
+      ) : (
+        <Footer industry={industry} />
+      )}
     </div>
   );
 }

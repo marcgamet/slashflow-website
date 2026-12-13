@@ -7,11 +7,7 @@ const nextConfig: NextConfig = {
 
   async redirects() {
     return [
-      {
-        source: "/resources",
-        destination: "/supply-chain/resources",
-        permanent: true,
-      },
+      
       {
         source: "/resources/article/:slug",
         destination: "/article/:slug",

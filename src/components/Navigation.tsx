@@ -94,7 +94,11 @@ const services = [
 
 type Industry = keyof typeof agents;
 
-export default function Navigation() {
+export default function Navigation({
+  articleIndustry,
+}: {
+  articleIndustry?: string;
+} = {}) {
   const pathname = usePathname();
 
   if (pathname.startsWith("/legal")) {
@@ -105,13 +109,41 @@ export default function Navigation() {
     );
   }
 
-  return pathname === "/" ? <HomeNavigation /> : <IndustryNavigation />;
+  const industrySlug =
+    articleIndustry || pathname.split("/")[1];
+
+  const industryMap: Record<string, Industry> = {
+    "supply-chain": "Supply Chain",
+    hospitality: "Hospitality",
+    healthcare: "Healthcare",
+  };
+
+  const selectedIndustry = industryMap[industrySlug];
+
+  if (
+    pathname === "/" ||
+    pathname === "/resources" ||
+    articleIndustry === "ai-adoption"
+  ) {
+    return <HomeNavigation articleMode={articleIndustry === "ai-adoption"} />;
+  }
+
+  return (
+    <IndustryNavigation
+      key={selectedIndustry || "Supply Chain"}
+      initialIndustry={selectedIndustry || "Supply Chain"}
+    />
+  );
 }
 
-function IndustryNavigation() {
+function IndustryNavigation({
+  initialIndustry,
+}: {
+  initialIndustry: Industry;
+}) {
   const pathname = usePathname();
   const [industry, setIndustry] =
-    useState<Industry>("Supply Chain");
+    useState<Industry>(initialIndustry);
 
   const [menu, setMenu] =
     useState<string | null>(null);

@@ -34,7 +34,7 @@ export async function getArticles(industry: string) {
   return articleClient.fetch(
     `*[
       _type == "article" &&
-      industry in [$industry, "ai-adoption"] &&
+      industry == $industry &&
       defined(slug.current) &&
       defined(publishedAt) &&
       publishedAt <= now()

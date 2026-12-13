@@ -19,7 +19,7 @@ export default function WebsiteShell({
 
   return (
     <>
-      <Navigation />
+      {!pathname.startsWith("/article/") && <Navigation />}
       <main>{children}</main>
       <BookDemoModal />
       <EarlyAccessModal />

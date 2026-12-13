@@ -92,7 +92,7 @@ export default function ResourceCard({
             </span>
           </div>
 
-          <span className="resource-card-arrow">↗</span>
+          
         </div>
       </div>
     </Link>
