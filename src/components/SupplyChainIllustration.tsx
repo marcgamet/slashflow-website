@@ -7,8 +7,8 @@ const agents = [
   {
     "name": "Paul",
     "role": "Planning",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/paul.png",
+    "href": "/supply-chain/agents/planning",
     "x": 450,
     "y": 42,
     "description": "Forecast demand, anticipate inventory requirements and coordinate supply planning."
@@ -16,7 +16,7 @@ const agents = [
   {
     "name": "Parker",
     "role": "Procurement",
-    "image": "/stockout-agent.png",
+    "image": "/parker.png",
     "href": "/supply-chain/agents/procurement",
     "x": 90,
     "y": 330,
@@ -25,8 +25,8 @@ const agents = [
   {
     "name": "Ian",
     "role": "Inbound Logistics",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/ian.png",
+    "href": "/supply-chain/agents/inbound-logistics",
     "x": 270,
     "y": 330,
     "description": "Monitor incoming shipments, anticipate delays and coordinate receiving activities."
@@ -43,8 +43,8 @@ const agents = [
   {
     "name": "Owen",
     "role": "Outbound Logistics",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/owen.png",
+    "href": "/supply-chain/agents/outbound-logistics",
     "x": 630,
     "y": 330,
     "description": "Coordinate outbound shipments, optimise distribution and monitor deliveries."
@@ -52,8 +52,8 @@ const agents = [
   {
     "name": "Chloe",
     "role": "Customer",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/chloe.png",
+    "href": "/supply-chain/agents/customer",
     "x": 810,
     "y": 330,
     "description": "Manage customer enquiries, provide order updates and coordinate issue resolution."
@@ -61,8 +61,8 @@ const agents = [
   {
     "name": "Rose",
     "role": "Returns",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/rose.png",
+    "href": "/supply-chain/agents/returns",
     "x": 630,
     "y": 440,
     "description": "Coordinate product returns, investigate return reasons and manage reverse logistics."
@@ -70,8 +70,8 @@ const agents = [
   {
     "name": "Maya",
     "role": "Master Data",
-    "image": "/stockout-agent.png",
-    "href": null,
+    "image": "/maya.png",
+    "href": "/supply-chain/agents/master-data",
     "x": 450,
     "y": 540,
     "description": "Maintain accurate product, supplier and operational data across business systems."
@@ -191,7 +191,7 @@ export default function SupplyChainIllustration() {
             {agents.map(agent => {
               const content = (
                 <>
-                  <img src={agent.image} alt="" className="sci-avatar" />
+                  <span className="sci-agent-face"><img src={agent.image} alt="" className="sci-avatar" /></span>
                   <div className="sci-agent-label">
                     <span>Agent {agent.name}</span>
                     <strong>{agent.role}</strong>

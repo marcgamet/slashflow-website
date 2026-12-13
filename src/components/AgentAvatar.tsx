@@ -1,13 +1,23 @@
 export default function AgentAvatar({
-  isParker = false
+  isParker = false,
+  portrait,
+  character,
 }: {
-  isParker?: boolean
+  isParker?: boolean;
+  portrait?: string;
+  character?: string;
 }) {
   return (
     <div className="agent-character">
       <img
-        src={isParker ? "/stockout-agent.png" : "/iris.png"}
-        alt={isParker ? "Parker — Procurement Agent" : "Iris — Inventory Agent"}
+        src={portrait || (
+          isParker ? "/parker.png" : "/iris.png"
+        )}
+        alt={character || (
+          isParker
+            ? "Parker — Procurement Agent"
+            : "Iris — Inventory Agent"
+        )}
       />
     </div>
   );

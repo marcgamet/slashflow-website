@@ -7,6 +7,8 @@ import Footer from "./Footer";
 import AgentAvatar from "./AgentAvatar";
 
 type AgentData = {
+  character?: string;
+  portrait?: string;
   name: string;
   industry: string;
   headline: string;
@@ -53,18 +55,25 @@ export default function AgentPage({
 }: {
   agent: AgentData;
 }) {
+  const character = agent.character ||
+    (agent.name === "Procurement Agent" ? "Parker" : "Iris");
+
   return (
     <>
       <section className="section">
         <div className="container agent-hero">
-          <AgentAvatar isParker={agent.name === "Procurement Agent"} />
+          <AgentAvatar
+            isParker={agent.name === "Procurement Agent"}
+            portrait={agent.portrait}
+            character={character}
+          />
 
           <div>
             <div className="eyebrow">
               {agent.name}
             </div>
 
-            <h1>Meet {agent.name === "Procurement Agent" ? "Parker" : "Iris"}.</h1>
+            <h1>Meet {character}.</h1>
             <h2 className="accent hero-subtitle">
               {agent.headline}
             </h2>
@@ -78,7 +87,7 @@ export default function AgentPage({
 
             <div className="agent-hero-actions">
       <CTA />
-      <InterviewButton name={agent.name === "Procurement Agent" ? "Parker" : "Iris"} />
+      <InterviewButton name={character} />
     </div>
 
             <div className="small hero-price">
@@ -111,11 +120,15 @@ export default function AgentPage({
                 </div>
 
                 <div className="agent-response">
-                  <img
+                  <span className="chat-agent-face"><img
                     className="chat-avatar"
-                    src="/stockout-agent.png"
+                    src={agent.portrait || (
+                      agent.name === "Procurement Agent"
+                        ? "/parker.png"
+                        : "/iris.png"
+                    )}
                     alt=""
-                  />
+                  /></span>
                   <div className="agent-answer">
                     {item.answer}
                   </div>

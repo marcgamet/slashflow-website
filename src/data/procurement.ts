@@ -1,4 +1,6 @@
 export const procurement = {
+  character: "Parker",
+  portrait: "/parker.png",
   name: "Procurement Agent",
   industry: "Supply Chain",
   headline: "Stay in control of your procurement.",

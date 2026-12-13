@@ -7512,3 +7512,70 @@ a.sci-agent {
   color: #fff;
 }
 
+
+
+
+
+
+
+
+
+/* Navigation face crop */
+
+.navigation .nav-agent-face {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30283f;
+}
+
+.navigation .nav-agent-face .nav-agent-avatar {
+  position: absolute;
+  width: 110px !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  left: 50%;
+  top: -5px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  object-fit: contain;
+  object-view-box: none;
+  clip-path: none;
+}
+
+
+/* Shared agent face thumbnails */
+
+.sci-agent-face,
+.chat-agent-face {
+  position: relative;
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30283f;
+}
+
+.sci-agent-face .sci-avatar,
+.chat-agent-face .chat-avatar {
+  position: absolute;
+  width: 96.25px !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  left: 50%;
+  top: -4.4px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  object-fit: contain;
+  object-view-box: none;
+  clip-path: none;
+  margin: 0;
+}

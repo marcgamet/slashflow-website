@@ -42,6 +42,30 @@ const agentNames: Record<string, [string, string]> = {
   "Planning Agent": ["Paul", "Planning"],
 };
 
+const agentRoutes: Record<string, string> = {
+  "Procurement Agent": "/supply-chain/agents/procurement",
+  "Inventory Agent": "/supply-chain/agents/stockout-manager",
+  "Inbound Logistics Agent": "/supply-chain/agents/inbound-logistics",
+  "Outbound Logistic Agent": "/supply-chain/agents/outbound-logistics",
+  "Outbound Logistics Agent": "/supply-chain/agents/outbound-logistics",
+  "Planning Agent": "/supply-chain/agents/planning",
+  "Customer Agent": "/supply-chain/agents/customer",
+  "Returns Agent": "/supply-chain/agents/returns",
+  "Master Data Agent": "/supply-chain/agents/master-data"
+};
+
+const agentPortraits: Record<string, string> = {
+  "Procurement Agent": "/parker.png",
+  "Inventory Agent": "/iris.png",
+  "Inbound Logistics Agent": "/ian.png",
+  "Outbound Logistic Agent": "/owen.png",
+  "Outbound Logistics Agent": "/owen.png",
+  "Planning Agent": "/paul.png",
+  "Customer Agent": "/chloe.png",
+  "Returns Agent": "/rose.png",
+  "Master Data Agent": "/maya.png"
+};
+
 function AgentLabel({ agent }: { agent: string }) {
   const details = agentNames[agent];
 
@@ -297,15 +321,15 @@ function IndustryNavigation() {
                   <Link
                     className="nav-entry"
                     key={agent}
-                    href={agent === "Procurement Agent" ? "/supply-chain/agents/procurement" : "/supply-chain/agents/stockout-manager"}
+                    href={agentRoutes[agent] || "/supply-chain#supply-chain-agents"}
                     onClick={() => { setMenu(null); setMobileOpen(false); }}
                   >
-                    <img className="nav-agent-avatar" src={agent === "Inventory Agent" ? "/iris.png" : "/stockout-agent.png"} alt="" />
+                    <span className="nav-agent-face"><img className="nav-agent-avatar" src={agentPortraits[agent] || "/stockout-agent.png"} alt="" /></span>
                     <AgentLabel agent={agent} />
                   </Link>
                 ) : (
                   <div className="nav-entry" key={agent}>
-                    <img className="nav-agent-avatar" src="/stockout-agent.png" alt="" />
+                    <span className="nav-agent-face"><img className="nav-agent-avatar" src="/stockout-agent.png" alt="" /></span>
                     <AgentLabel agent={agent} />
                   </div>
                 )
