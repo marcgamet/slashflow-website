@@ -1,0 +1,29 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import Navigation from "@/components/Navigation";
+import BookDemoModal from "@/components/BookDemoModal";
+import EarlyAccessModal from "@/components/EarlyAccessModal";
+import AgentInterviewModal from "@/components/AgentInterviewModal";
+
+export default function WebsiteShell({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+
+  if (pathname === "/studio" || pathname.startsWith("/studio/")) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      <Navigation />
+      <main>{children}</main>
+      <BookDemoModal />
+      <EarlyAccessModal />
+      <AgentInterviewModal />
+    </>
+  );
+}

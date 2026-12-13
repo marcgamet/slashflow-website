@@ -1,8 +1,6 @@
-import AgentInterviewModal from "@/components/AgentInterviewModal";
-import EarlyAccessModal from "@/components/EarlyAccessModal";
-import BookDemoModal from "@/components/BookDemoModal";
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Navigation from "@/components/Navigation";
+import WebsiteShell from "@/components/WebsiteShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,11 +16,9 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <Navigation />
-        <main>{children}</main>
-        <BookDemoModal />
-      <EarlyAccessModal />
-      <AgentInterviewModal />
+        <Suspense fallback={null}>
+          <WebsiteShell>{children}</WebsiteShell>
+        </Suspense>
       </body>
     </html>
   );

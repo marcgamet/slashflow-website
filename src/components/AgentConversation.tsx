@@ -228,11 +228,13 @@ export default function AgentConversation() {
         <div className="acd-window" key={`chat-${sceneIndex}`}>
 
           <div className="acd-header">
-            <div className="acd-avatar">✧</div>
+            <div className="acd-agent-face">
+              <img src="/iris.png" alt="Agent Iris" />
+            </div>
 
             <div>
-              <div className="acd-agent-name">Inventory Agent</div>
-              <div className="acd-agent-mode">{scene.title}</div>
+              <div className="acd-agent-name">Agent Iris</div>
+              <div className="acd-agent-mode">Inventory</div>
             </div>
 
             <div className="acd-online">● Online</div>

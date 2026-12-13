@@ -156,11 +156,11 @@ export default function SupplyChainHomePage() {
     <>
       <div className="slashflow-home">
 
-        <section className="section home-hero">
+        <section className="section home-hero supply-chain-hero">
           <div className="container home-split">
             <div className="home-hero-copy">
               <div className="eyebrow">A PRODUCT BY <a className="slash-brand-link" href="https://slash.co" target="_blank" rel="noopener noreferrer">SLASH</a></div>
-              <h1>Specialised AI for Supply Chain</h1>
+              <h1>Specialised AI for <span className="sc-hero-gradient">Supply Chain</span></h1>
               <p className="home-lead">
   Prevent stockouts, optimise inventory, streamline procurement and delegate operational responsibilities to AI agents that understand your business.
 </p>

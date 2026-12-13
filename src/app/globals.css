@@ -7579,3 +7579,205 @@ a.sci-agent {
   clip-path: none;
   margin: 0;
 }
+
+
+/* Supply chain animation agent thumbnail */
+.acd-header .acd-agent-face {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #30283f;
+}
+
+.acd-header .acd-agent-face img {
+  position: absolute;
+  width: 110px !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  left: 50%;
+  top: -5px;
+  transform: translateX(-50%);
+  border-radius: 0;
+  object-fit: contain;
+  object-view-box: none;
+  clip-path: none;
+}
+
+.acd-header .acd-agent-face img {
+  width: 76px !important;
+  top: -10px;
+}
+
+
+/* SUPPLY CHAIN HERO BACKGROUND */
+
+.slashflow-home .supply-chain-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #161622;
+}
+
+.supply-chain-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/supply-chain-hero.png");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: auto 145%;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.supply-chain-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      #161622 0%,
+      transparent 22%,
+      transparent 85%,
+      rgba(22, 22, 34, 0.4) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #161622 0%,
+      rgba(22, 22, 34, 0.98) 20%,
+      rgba(22, 22, 34, 0.82) 35%,
+      rgba(22, 22, 34, 0.25) 60%,
+      rgba(22, 22, 34, 0.08) 100%
+    );
+  pointer-events: none;
+}
+
+.supply-chain-hero .home-split {
+  position: relative;
+  z-index: 1;
+}
+
+.supply-chain-hero .sc-hero-gradient {
+  display: block;
+  background: linear-gradient(
+    100deg,
+    #9868ff 0%,
+    #7399ff 45%,
+    #51d5e7 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.supply-chain-hero .agent-conversation-demo {
+  background: linear-gradient(
+    145deg,
+    rgba(19, 19, 39, 0.94),
+    rgba(24, 21, 48, 0.85)
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(163, 151, 239, 0.3);
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.35),
+    0 0 40px rgba(101, 89, 195, 0.1);
+}
+
+@media (max-width: 768px) {
+  .supply-chain-hero::before {
+    background-size: auto 85%;
+    background-position: center bottom;
+    opacity: 0.55;
+  }
+
+  .supply-chain-hero::after {
+    background: linear-gradient(
+      180deg,
+      #161622 0%,
+      rgba(22, 22, 34, 0.95) 30%,
+      rgba(22, 22, 34, 0.25) 65%,
+      #161622 100%
+    );
+  }
+}
+
+/* END SUPPLY CHAIN HERO BACKGROUND */
+
+/* Supply Chain hero background fix */
+
+.slashflow-home .home-hero.supply-chain-hero {
+  background:
+    linear-gradient(
+      90deg,
+      #161622 0%,
+      rgba(22, 22, 34, 0.95) 20%,
+      rgba(22, 22, 34, 0.65) 40%,
+      rgba(22, 22, 34, 0.05) 75%
+    ),
+    url("/supply-chain-hero.png") right center / auto 130% no-repeat,
+    #161622 !important;
+}
+
+.slashflow-home .supply-chain-hero::before,
+.slashflow-home .supply-chain-hero::after {
+  display: none !important;
+}
+
+
+/* Supply Chain hero background positioning */
+
+.slashflow-home .home-hero.supply-chain-hero {
+  background:
+    linear-gradient(
+      to top,
+      #161622 0%,
+      rgba(22, 22, 34, 0.65) 12%,
+      transparent 35%
+    ),
+    linear-gradient(
+      to right,
+      #161622 0%,
+      rgba(22, 22, 34, 0.98) 20%,
+      rgba(22, 22, 34, 0.85) 35%,
+      rgba(22, 22, 34, 0.35) 55%,
+      transparent 80%
+    ),
+    url("/supply-chain-hero.png") right 30% / cover no-repeat,
+    #161622 !important;
+}
+
+@media (max-width: 768px) {
+  .slashflow-home .home-hero.supply-chain-hero {
+    background-position: center, center, 65% center !important;
+  }
+}
+
+
+/* Enhanced supply chain hero glass effect */
+
+.supply-chain-hero .agent-conversation-demo {
+  background: linear-gradient(
+    145deg,
+    rgba(24, 23, 45, 0.65),
+    rgba(18, 18, 38, 0.48)
+  ) !important;
+
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+
+  border: 1px solid rgba(180, 170, 255, 0.35);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 0 40px rgba(163, 151, 239, 0.05),
+    0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
