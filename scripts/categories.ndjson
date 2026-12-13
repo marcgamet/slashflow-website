@@ -1,0 +1,13 @@
+{"_id": "category-ai-adoption-ai-strategy", "_type": "category", "title": "AI Strategy", "industry": "ai-adoption", "slug": {"_type": "slug", "current": "ai-strategy"}}
+{"_id": "category-ai-adoption-ai-agents", "_type": "category", "title": "AI Agents", "industry": "ai-adoption", "slug": {"_type": "slug", "current": "ai-agents"}}
+{"_id": "category-ai-adoption-ai-automation", "_type": "category", "title": "AI Automation", "industry": "ai-adoption", "slug": {"_type": "slug", "current": "ai-automation"}}
+{"_id": "category-ai-adoption-ai-governance", "_type": "category", "title": "AI Governance", "industry": "ai-adoption", "slug": {"_type": "slug", "current": "ai-governance"}}
+{"_id": "category-ai-adoption-ai-integration", "_type": "category", "title": "AI Integration", "industry": "ai-adoption", "slug": {"_type": "slug", "current": "ai-integration"}}
+{"_id": "category-supply-chain-inventory", "_type": "category", "title": "Inventory", "industry": "supply-chain", "slug": {"_type": "slug", "current": "inventory"}}
+{"_id": "category-supply-chain-procurement", "_type": "category", "title": "Procurement", "industry": "supply-chain", "slug": {"_type": "slug", "current": "procurement"}}
+{"_id": "category-supply-chain-demand-planning", "_type": "category", "title": "Demand Planning", "industry": "supply-chain", "slug": {"_type": "slug", "current": "demand-planning"}}
+{"_id": "category-supply-chain-inbound-logistics", "_type": "category", "title": "Inbound Logistics", "industry": "supply-chain", "slug": {"_type": "slug", "current": "inbound-logistics"}}
+{"_id": "category-supply-chain-outbound-logistics", "_type": "category", "title": "Outbound Logistics", "industry": "supply-chain", "slug": {"_type": "slug", "current": "outbound-logistics"}}
+{"_id": "category-supply-chain-master-data", "_type": "category", "title": "Master Data", "industry": "supply-chain", "slug": {"_type": "slug", "current": "master-data"}}
+{"_id": "category-supply-chain-customer-operations", "_type": "category", "title": "Customer Operations", "industry": "supply-chain", "slug": {"_type": "slug", "current": "customer-operations"}}
+{"_id": "category-supply-chain-returns-management", "_type": "category", "title": "Returns Management", "industry": "supply-chain", "slug": {"_type": "slug", "current": "returns-management"}}

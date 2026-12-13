@@ -7,6 +7,21 @@ export default defineType({
   type: 'document',
   fields: [
     defineField({
+      name: 'industry',
+      title: 'Industry',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'General AI Adoption', value: 'ai-adoption' },
+          { title: 'Supply Chain', value: 'supply-chain' },
+          { title: 'Hospitality', value: 'hospitality' },
+          { title: 'Healthcare', value: 'healthcare' },
+        ],
+      },
+    }),
+
+
+    defineField({
       name: 'title',
       title: 'Category name',
       type: 'string',

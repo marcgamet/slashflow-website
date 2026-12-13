@@ -19,11 +19,69 @@ export default defineType({
       to: [{ type: 'author' }],
     }),
     defineField({
+      name: 'industry',
+      title: 'Industry',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'General AI Adoption', value: 'ai-adoption' },
+          { title: 'Supply Chain', value: 'supply-chain' },
+          { title: 'Hospitality', value: 'hospitality' },
+          { title: 'Healthcare', value: 'healthcare' },
+        ],
+      },
+    }),
+
+    defineField({
       name: 'category',
-      title: 'Operational category',
+      title: 'Topic',
       type: 'reference',
       to: [{ type: 'category' }],
+      options: {
+        filter: ({ document }) => {
+          const industry = document?.industry
+          if (!industry) {
+            return { filter: '_id == $id', params: { id: '__none__' } }
+          }
+          return {
+            filter: 'industry == $industry',
+            params: { industry },
+          }
+        },
+      },
     }),
+
+    defineField({
+      name: 'adoptionStage',
+      title: 'AI adoption stage',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Awareness', value: 'awareness' },
+          { title: 'Education', value: 'education' },
+          { title: 'Interact', value: 'interact' },
+          { title: 'Delegate', value: 'delegate' },
+          { title: 'Assign', value: 'assign' },
+        ],
+      },
+    }),
+
+    defineField({
+      name: 'contentType',
+      title: 'Content type',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Insight', value: 'insight' },
+          { title: 'Guide', value: 'guide' },
+          { title: 'Use case', value: 'use-case' },
+          { title: 'Case study', value: 'case-study' },
+          { title: 'Expert opinion', value: 'opinion' },
+        ],
+      },
+    }),
+
+
     defineField({
       name: 'insight',
       title: 'Your insight or experience',

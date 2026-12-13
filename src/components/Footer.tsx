@@ -1,8 +1,18 @@
 "use client";
+import { usePathname } from "next/navigation";
 
 import Link from "next/link";
 
 export default function Footer() {
+  const pathname = usePathname();
+
+  const resourcesIndustry =
+    pathname?.startsWith("/hospitality")
+      ? "hospitality"
+      : pathname?.startsWith("/healthcare")
+        ? "healthcare"
+        : "supply-chain";
+
   return (
     <footer className="site-footer">
       <div className="container">
@@ -62,6 +72,7 @@ export default function Footer() {
             >
               About Slash
             </a>
+            <Link href={`/${resourcesIndustry}/resources`}>Resources</Link>
             <Link href="/supply-chain/pricing">Pricing</Link>
             <button
               type="button"
