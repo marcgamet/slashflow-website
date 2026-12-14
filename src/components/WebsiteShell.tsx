@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Analytics from "@/components/Analytics";
 import Navigation from "@/components/Navigation";
 import BookDemoModal from "@/components/BookDemoModal";
 import EarlyAccessModal from "@/components/EarlyAccessModal";
@@ -24,6 +25,7 @@ export default function WebsiteShell({
       <BookDemoModal />
       <EarlyAccessModal />
       <AgentInterviewModal />
+      <Analytics />
     </>
   );
 }
