@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import { useEffect, useRef, useState } from "react";
 
 const agents = [
@@ -32,6 +34,8 @@ export default function EarlyAccessModal() {
       setSelected([]);
 
       element.showModal();
+
+      trackEvent("early_access_click");
 
       // Focus first name on opening
       requestAnimationFrame(() => {
@@ -150,6 +154,11 @@ export default function EarlyAccessModal() {
       if (!response.ok) {
         throw new Error("Submission failed");
       }
+
+      trackEvent("early_access_submit", {
+        selected_agent_count: selected.length,
+        selected_agents: selected.join(", ").slice(0, 100),
+      });
 
       setSubmitted(true);
       form.reset();

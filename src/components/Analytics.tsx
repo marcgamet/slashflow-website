@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import AnalyticsPageViews from "./AnalyticsPageViews";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const CONSENT_KEY = "slashflow-analytics-consent";
@@ -74,7 +75,13 @@ export default function Analytics() {
 
     initialiseConsent();
 
-    const openSettings = () => setConsent(null);
+    const openSettings = () => {
+      Object.assign(window, {
+        slashflowAnalyticsEnabled: false,
+        [`ga-disable-${GA_ID}`]: true,
+      });
+      setConsent(null);
+    };
 
     window.addEventListener("open-cookie-settings", openSettings);
 
@@ -88,9 +95,14 @@ export default function Analytics() {
     localStorage.setItem(CONSENT_KEY, value);
     setConsent(value);
 
+    if (value === "accepted") {
+      window.location.reload();
+    }
+
     if (value === "rejected") {
       Object.assign(window, {
         [`ga-disable-${GA_ID}`]: true,
+        slashflowAnalyticsEnabled: false,
       });
 
       document.cookie.split(";").forEach((cookie) => {
@@ -130,12 +142,15 @@ export default function Analytics() {
               function gtag(){dataLayer.push(arguments);}
               window['ga-disable-${GA_ID}'] = false;
               gtag('js', new Date());
+              window.slashflowAnalyticsEnabled = true;
               gtag('config', '${GA_ID}', {
+                send_page_view: false,
                 allow_google_signals: false,
                 allow_ad_personalization_signals: false
               });
             `}
           </Script>
+          <AnalyticsPageViews />
         </>
       )}
 
@@ -152,10 +167,10 @@ export default function Analytics() {
 
           <div className="cookie-consent-actions">
             <button onClick={() => updateConsent("rejected")}>
-              Decline
+              Reject optional cookies
             </button>
             <button onClick={() => updateConsent("accepted")}>
-              Accept
+              Accept analytics
             </button>
           </div>
         </div>

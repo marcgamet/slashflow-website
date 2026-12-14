@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent } from "@/lib/analytics";
+
 import { useEffect, useRef, useState } from "react";
 import PhoneInput, {
   isValidPhoneNumber,
@@ -58,6 +60,12 @@ export default function BookDemoModal() {
       if (dialog.current?.open) return;
 
       setExpertMode(event.type === "open-expert-modal");
+
+      trackEvent(
+        event.type === "open-expert-modal"
+          ? "expert_contact_click"
+          : "book_demo_click"
+      );
 
       setStatus("");
       setSubmitted(false);
@@ -151,6 +159,12 @@ export default function BookDemoModal() {
       });
 
       if (!response.ok) throw new Error();
+
+      trackEvent(
+        expertMode
+          ? "expert_contact_submit"
+          : "book_demo_submit"
+      );
 
       setSubmitted(true);
       form.reset();

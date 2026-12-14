@@ -1,5 +1,7 @@
 "use client";
 
+import { trackEvent, getAgentContext } from "@/lib/analytics";
+
 import { useEffect, useRef, useState } from "react";
 
 const profiles: Record<string, boolean> = {
@@ -12,23 +14,6 @@ const profiles: Record<string, boolean> = {
   Rose: true,
   Paul: false
 };
-
-function track(
-  event: string,
-  agent: string
-) {
-  const analytics = window as Window & {
-    dataLayer?: Record<string, unknown>[];
-  };
-
-  analytics.dataLayer = analytics.dataLayer || [];
-
-  analytics.dataLayer.push({
-    event,
-    agent_name: agent,
-    page_path: window.location.pathname
-  });
-}
 
 export default function AgentInterviewModal() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -59,7 +44,10 @@ export default function AgentInterviewModal() {
       setStatus("");
       setSubmitted(false);
 
-      track("agent_interview_click", name);
+      trackEvent(
+        "agent_interview_click",
+        getAgentContext(name)
+      );
 
       element.showModal();
       document.body.style.overflow = "hidden";
@@ -145,7 +133,10 @@ export default function AgentInterviewModal() {
 
       if (!response.ok) throw new Error();
 
-      track("agent_interview_registration", agent);
+      trackEvent(
+        "agent_interview_submit",
+        getAgentContext(agent)
+      );
 
       setSubmitted(true);
       form.reset();
