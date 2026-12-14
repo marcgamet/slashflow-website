@@ -8713,3 +8713,16 @@ footer button {
   }
 }
 
+
+/* Agent pages: seamless background in production */
+
+html:has(main .agent-hero),
+body:has(main .agent-hero) {
+  background: #15151f;
+}
+
+main:has(.agent-hero) {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
