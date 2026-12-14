@@ -1,3 +1,4 @@
+import TrustBar from "@/components/TrustBar";
 import SupplyChainIllustration from "@/components/SupplyChainIllustration";
 import AgentConversation from "@/components/AgentConversation";
 import type { Metadata } from "next";
@@ -172,7 +173,9 @@ export default function SupplyChainHomePage() {
           </div>
         </section>
 
-      <SupplyChainIllustration />
+      <TrustBar />
+
+        <SupplyChainIllustration />
 
 
         

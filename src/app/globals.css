@@ -8312,3 +8312,345 @@ footer button {
   }
 }
 
+
+/* Slash credibility strip */
+
+.trust-bar {
+  padding: 32px 0 48px;
+  background: transparent;
+  text-align: center;
+}
+
+.trust-heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #b7b2c7;
+}
+
+.trust-metrics {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  margin: 24px 0 32px;
+}
+
+.trust-clutch {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  text-decoration: none;
+  color: white;
+}
+
+.trust-clutch-brand {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -1.5px;
+}
+
+.trust-clutch-brand span {
+  color: #ff5263;
+}
+
+.trust-rating,
+.trust-experience {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 4px;
+}
+
+.trust-stars {
+  color: #ff6675;
+  font-size: 19px;
+  letter-spacing: 3px;
+}
+
+.trust-rating span,
+.trust-experience span {
+  font-size: 12px;
+  color: #b7b2c7;
+}
+
+.trust-experience strong {
+  font-size: 26px;
+  font-weight: 600;
+  color: #e2d9ff;
+}
+
+.trust-divider {
+  height: 42px;
+  width: 1px;
+  background: rgba(255,255,255,.15);
+}
+
+.trust-client-label {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 13px;
+  color: #aaa6b9;
+}
+
+.trust-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 28px auto 0;
+  max-width: 1000px;
+}
+
+.trust-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 50px;
+}
+
+.trust-logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: .65;
+  transition: opacity .25s ease;
+}
+
+.trust-logo img:hover {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .trust-metrics {
+    gap: 18px;
+  }
+
+  .trust-clutch {
+    gap: 10px;
+  }
+
+  .trust-clutch-brand {
+    font-size: 24px;
+  }
+
+  .trust-experience strong {
+    font-size: 20px;
+  }
+
+  .trust-logos {
+    gap: 24px;
+  }
+
+  .trust-logo {
+    width: 100px;
+    height: 36px;
+  }
+}
+
+
+
+
+.trust-clutch-widget {
+  width: 240px;
+  min-height: 45px;
+}
+
+
+/* Clutch iframe colour scheme compatibility */
+.trust-clutch-widget iframe {
+  color-scheme: light;
+}
+
+
+/* Credibility section lighting */
+
+.slashflow-home .trust-bar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+}
+
+.trust-clutch-widget {
+  position: relative;
+  isolation: isolate;
+}
+
+.trust-clutch-widget::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 650px;
+  height: 320px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(125, 100, 235, .32) 0%,
+    rgba(101, 89, 195, .16) 35%,
+    rgba(101, 89, 195, 0) 72%
+  );
+  pointer-events: none;
+}
+
+
+/* Seamless credibility section background */
+
+.slashflow-home .trust-bar {
+  background: none !important;
+  background-color: transparent !important;
+  overflow: visible;
+  position: relative;
+  isolation: isolate;
+}
+
+.slashflow-home .trust-bar::before,
+.slashflow-home .trust-bar::after {
+  display: none;
+}
+
+.slashflow-home .trust-clutch-widget::before {
+  width: 900px;
+  max-width: 90vw;
+  height: 450px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(125, 100, 235, .38) 0%,
+    rgba(101, 89, 195, .18) 30%,
+    rgba(101, 89, 195, .05) 55%,
+    transparent 75%
+  );
+}
+
+
+.trust-logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 36px;
+  max-width: 1100px;
+  margin: 32px auto 0;
+}
+
+.trust-logo {
+  width: 100%;
+  height: 48px;
+}
+
+.trust-logo img {
+  max-width: 140px;
+  width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+  filter: none;
+  opacity: .8;
+}
+
+.trust-logo img:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .trust-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+
+@media (min-width: 769px) {
+  .trust-logos {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+
+@media (min-width: 769px) {
+  .trust-logos {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+
+/* Credibility section spacing */
+
+.slashflow-home .trust-bar {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+@media (max-width: 768px) {
+  .slashflow-home .trust-bar {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+
+
+/* Shared credibility section spacing */
+
+.trust-bar {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  background: transparent;
+  padding: 80px 0;
+}
+
+.pricing-section .trust-bar > .container {
+  width: 100%;
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media (max-width: 768px) {
+  .trust-bar {
+    padding: 50px 0;
+  }
+}
+
+
+/* Pricing page — seamless credibility section */
+
+.pricing-section + .trust-bar {
+  position: relative;
+  isolation: isolate;
+  background: transparent !important;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  padding: 80px 0;
+}
+
+.pricing-section + .trust-bar::before,
+.pricing-section + .trust-bar::after {
+  display: none;
+}
+
+.pricing-section + .trust-bar .trust-clutch-widget::before {
+  width: 900px;
+  max-width: 90vw;
+  height: 450px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(125, 100, 235, .38) 0%,
+    rgba(101, 89, 195, .18) 30%,
+    rgba(101, 89, 195, .05) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .pricing-section + .trust-bar {
+    padding: 50px 0;
+  }
+}
+

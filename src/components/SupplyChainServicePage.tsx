@@ -1,3 +1,4 @@
+import TrustBar from "@/components/TrustBar";
 import PremiumSupportDiagram from "@/components/PremiumSupportDiagram";
 import EUComplianceDiagram from "@/components/EUComplianceDiagram";
 import FAQ from "@/components/FAQ";
@@ -143,6 +144,9 @@ export default function SupplyChainServicePage({
             </div>
           </div>
         </section>
+
+        <TrustBar />
+
 
         <section className="section scs-capabilities">
           <div className="container">

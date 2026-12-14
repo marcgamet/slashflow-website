@@ -1,3 +1,4 @@
+import TrustBar from "@/components/TrustBar";
 
 import type { Metadata } from "next";
 import CTA from "@/components/CTA";
@@ -258,6 +259,9 @@ export default function AIDepartmentPage() {
             </div>
           </div>
         </section>
+
+        <TrustBar />
+
 
         <section className="section" id="department-pillars">
           <div className="container">

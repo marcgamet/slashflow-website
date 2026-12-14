@@ -1,3 +1,4 @@
+import TrustBar from "@/components/TrustBar";
 import TransformationDiagram from "@/components/TransformationDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -170,6 +171,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <TrustBar />
+
 
         <section className="section" id="industries">
   <div className="container">

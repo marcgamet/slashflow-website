@@ -1,3 +1,4 @@
+import TrustBar from "@/components/TrustBar";
 import type { Metadata } from "next";
 import CTA from "@/components/CTA";
 import FAQ from "@/components/FAQ";
@@ -87,6 +88,7 @@ export default function PricingPage() {
             </p>
           </div>
 
+
           <div className="pricing-grid">
             {plans.map((plan) => (
               <article
@@ -158,6 +160,8 @@ export default function PricingPage() {
           </p>
         </div>
       </section>
+
+      <TrustBar />
 
       <FAQ />
       <FinalCTA />
