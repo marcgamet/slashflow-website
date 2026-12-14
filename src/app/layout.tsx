@@ -4,6 +4,11 @@ import WebsiteShell from "@/components/WebsiteShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  robots: {
+    index: process.env.NEXT_PUBLIC_SITE_ENV === "production",
+    follow: process.env.NEXT_PUBLIC_SITE_ENV === "production",
+  },
+
   title: "Slashflow | Your AI Department",
   description: "Give your business an AI department.",
 };
